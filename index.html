@@ -3,62 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0B0E14" />
+  <meta name="theme-color" content="#FFE5CC" />
   <title>Untuk Asti Dewi Amanda — Ismail Qori Pohan</title>
 
-  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Google Fonts: Script Fonts (Pacifico, Great Vibes, Allura) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Great+Vibes&family=Pacifico&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Subtle Dark Cinematic Backdrop -->
+  <!-- Light Orange Soft Backdrop -->
   <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-grid"></div>
-    <span class="ambient-glow"></span>
+    <span class="ambient-orb orb-top"></span>
+    <span class="ambient-orb orb-bottom"></span>
   </div>
 
   <!-- Background Audio (prioritas utama ./music.mp3) -->
   <audio id="bgMusic" loop preload="auto" src="./music.mp3"></audio>
 
-  <!-- Main Vertical Cinematic Container -->
-  <main class="story-shell" id="storyShell">
-    <section class="story-screen" id="storyScreen" aria-label="Catatan untuk Asti Dewi Amanda">
+  <!-- Full-screen Confetti Canvas (untuk Slide Akhir saat Hati Besar diklik) -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
-      <!-- Top HUD: Minimal Step Progress + Quiet Audio Controls -->
+  <!-- Main Vertical Story Container -->
+  <main class="story-shell" id="storyShell">
+    <section class="story-screen" id="storyScreen" aria-label="Untuk Asti Dewi Amanda">
+
+      <!-- Top HUD: Progress Segments + Music Controls -->
       <header class="story-hud">
-        <div class="progress-track" id="progressTrack" role="tablist" aria-label="Navigasi Bagian">
+        <div class="progress-track" id="progressTrack" role="tablist" aria-label="Navigasi Slide">
           <button type="button" class="progress-seg is-current" data-scene="0" aria-label="Opening"><span class="progress-fill"></span></button>
-          <button type="button" class="progress-seg" data-scene="1" aria-label="Bagian 1"><span class="progress-fill"></span></button>
-          <button type="button" class="progress-seg" data-scene="2" aria-label="Bagian 2"><span class="progress-fill"></span></button>
-          <button type="button" class="progress-seg" data-scene="3" aria-label="Bagian 3"><span class="progress-fill"></span></button>
-          <button type="button" class="progress-seg" data-scene="4" aria-label="Bagian 4"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="1" aria-label="Pemutar Musik"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="2" aria-label="Bagian 1"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="3" aria-label="Bagian 2"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="4" aria-label="Bagian 3"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="5" aria-label="Bagian 4"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="6" aria-label="Bagian Akhir"><span class="progress-fill"></span></button>
         </div>
 
         <div class="hud-bar">
           <div class="hud-identity">
-            <span class="hud-dot" aria-hidden="true"></span>
+            <span class="hud-heart" aria-hidden="true">♥</span>
             <div class="hud-meta">
               <span class="hud-name" id="hudRecipient">Asti Dewi Amanda</span>
-              <span class="hud-sub" id="hudCounter">OPENING • 01 / 05</span>
+              <span class="hud-sub" id="hudCounter">Opening • 1 / 7</span>
             </div>
           </div>
 
           <div class="hud-controls">
             <button type="button" id="musicModeBtn" class="hud-btn" aria-label="Opsi YouTube" title="YouTube">YouTube</button>
             <button type="button" id="playPauseBtn" class="hud-btn" aria-label="Putar atau Jeda Musik" title="Putar / Jeda Musik">Putar</button>
-            <button type="button" id="soundToggleBtn" class="hud-btn is-active" aria-label="Suara On atau Off" title="Suara On / Off">Suara: On</button>
+            <button type="button" id="soundToggleBtn" class="hud-btn is-active" aria-label="Suara On atau Off" title="Suara On / Off">Suara On</button>
           </div>
         </div>
       </header>
 
       <!-- Collapsible YouTube & Audio Backup Drawer -->
-      <aside class="yt-music-panel is-hidden" id="ytMusicPanel" aria-label="Pemutar Musik dan YouTube">
+      <aside class="yt-music-panel is-hidden" id="ytMusicPanel" aria-label="Pemutar YouTube">
         <div class="yt-panel-head">
-          <span class="yt-panel-status" id="audioSourceStatus">AUDIO // Siap memutar music.mp3</span>
-          <button type="button" id="closeYtPanelBtn" class="yt-close-btn" aria-label="Tutup panel lagu">Tutup</button>
+          <span class="yt-panel-status" id="audioSourceStatus">Siap memutar music.mp3</span>
+          <button type="button" id="closeYtPanelBtn" class="yt-close-btn" aria-label="Tutup panel YouTube">Tutup</button>
         </div>
         <div class="yt-embed-wrap">
           <iframe
@@ -81,122 +86,225 @@
         </div>
       </aside>
 
-      <!-- 5 Cinematic Scenes Viewport -->
+      <!-- 7 Scenes Viewport -->
       <div class="scenes-viewport" id="scenesViewport">
 
-        <!-- SCENE 0: Opening Sinematik -->
+        <!-- SLIDE 0: Opening Bergaya Video (Typewriter + Logo Hati Pojok Kanan Atas & Kiri Bawah) -->
         <article class="scene scene-opening is-active" id="scene0" data-scene-index="0">
-          <div class="cinema-frame">
-            <div class="scene-meta-line">
-              <span>28 · 11 · 2026</span>
-              <span class="meta-sep"></span>
-              <span>CATATAN SINGKAT</span>
+          <!-- Logo Hati Sudut Atas Kanan -->
+          <div class="opening-heart opening-heart-tr" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="44" height="44">
+              <path d="M24 41 C13 32, 6 24, 6 16 C6 10.5, 10.5 6.5, 15.8 6.5 C19.2 6.5, 22.1 8.3, 24 11 C25.9 8.3, 28.8 6.5, 32.2 6.5 C37.5 6.5, 42 10.5, 42 16 C42 24, 35 32, 24 41 Z" fill="#F48C72" stroke="#5A331C" stroke-width="2" />
+            </svg>
+          </div>
+
+          <div class="opening-stage">
+            <div class="opening-badge">28 November 2026</div>
+            <h1 class="opening-title" id="openingTypeLine1"></h1>
+            <p class="opening-subtitle" id="openingTypeLine2"></p>
+            <span class="typewriter-cursor" id="typewriterCursor" aria-hidden="true">|</span>
+
+            <button type="button" id="startStoryBtn" class="btn-warm btn-skip-opening">
+              Lanjut ke Lagu
+            </button>
+          </div>
+
+          <!-- Logo Hati Sudut Bawah Kiri -->
+          <div class="opening-heart opening-heart-bl" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="44" height="44">
+              <path d="M24 41 C13 32, 6 24, 6 16 C6 10.5, 10.5 6.5, 15.8 6.5 C19.2 6.5, 22.1 8.3, 24 11 C25.9 8.3, 28.8 6.5, 32.2 6.5 C37.5 6.5, 42 10.5, 42 16 C42 24, 35 32, 24 41 Z" fill="#F48C72" stroke="#5A331C" stroke-width="2" />
+            </svg>
+          </div>
+        </article>
+
+        <!-- SLIDE 1: Pemutar Musik Gaya Spotify -->
+        <article class="scene scene-spotify" id="scene1" data-scene-index="1">
+          <div class="spotify-card">
+            <div class="spotify-top-row">
+              <span class="spotify-pill">Pemutar Musik</span>
+              <span class="spotify-badge" id="spotifyAudioBadge">Siap Diputar</span>
             </div>
 
-            <div class="opening-copy">
-              <h1 class="opening-title" id="openingLine1">Untuk Asti Dewi Amanda</h1>
-              <p class="opening-subtitle" id="openingLine2">Dari Ismail Qori Pohan — pelan-pelan aja bacanya.</p>
+            <div class="spotify-cover">
+              <div class="spotify-vinyl" id="spotifyVinyl" aria-hidden="true">
+                <span class="vinyl-heart">♥</span>
+              </div>
+              <div class="spotify-cover-caption">28 · 11 · 2026</div>
             </div>
 
-            <div class="hairline-divider" aria-hidden="true"></div>
+            <div class="spotify-track-info">
+              <div class="spotify-title-wrap">
+                <h2 class="spotify-title">Lagu Untuk Asti Dewi Amanda</h2>
+                <p class="spotify-artist">Dari Ismail Qori Pohan</p>
+              </div>
+              <span class="spotify-like" aria-hidden="true">♥</span>
+            </div>
 
-            <div class="opening-action">
-              <button type="button" id="startStoryBtn" class="btn-cinema">
-                <span>Mulai Baca</span>
+            <div class="spotify-progress-wrap">
+              <div class="spotify-progress-bar" id="spotifyProgressBar" role="slider" aria-label="Progres Lagu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="spotify-progress-fill" id="spotifyProgressFill"></div>
+              </div>
+              <div class="spotify-time-row">
+                <span id="spotifyCurrentTime">0:00</span>
+                <span id="spotifyDurationTime">--:--</span>
+              </div>
+            </div>
+
+            <div class="spotify-controls">
+              <button type="button" id="spotifyOpenYtBtn" class="spotify-sub-btn" title="Buka di YouTube">YouTube</button>
+              <button type="button" id="spotifyPlayBtn" class="spotify-play-btn" aria-label="Putar atau Jeda Lagu">
+                <span id="spotifyPlayIcon">▶</span>
               </button>
-              <span class="audio-hint-caption" id="audioHintCaption">sentuh di mana saja atau tekan Mulai untuk memutar music.mp3</span>
+              <button type="button" id="spotifyNextSlideBtn" class="spotify-sub-btn" title="Lanjut Cerita">Lanjut</button>
+            </div>
+
+            <p class="spotify-hint" id="spotifyAudioHint">
+              Sentuh di mana saja atau tekan Putar jika musik belum terdengar
+            </p>
+          </div>
+        </article>
+
+        <!-- SLIDE 2: Tanggal 28 November 2026 (Anak Kecil Menarik dari Bawah) -->
+        <article class="scene scene-kid-pull" id="scene2" data-scene-index="2">
+          <div class="scene-tag">Bagian Pertama</div>
+
+          <div class="kid-stage" id="kidStage">
+            <div class="kid-pull-card" id="kidPullCard">
+              <p class="script-quote" id="quotePart1">
+                Sejak kita mulai kenal tanggal 28 November 2026, ada satu hal yang gak bisa aku pungkiri
+              </p>
+            </div>
+
+            <!-- Karakter Anak Kecil Menarik Teks dari Bawah Lalu Naik Menghilang ke Atas -->
+            <div class="kid-character" id="kidCharacter" aria-hidden="true">
+              <svg viewBox="0 0 110 120" class="kid-svg">
+                <!-- Rope / Hands holding card -->
+                <line x1="35" y1="8" x2="35" y2="30" stroke="#5A331C" stroke-width="3" stroke-linecap="round" />
+                <line x1="75" y1="8" x2="75" y2="30" stroke="#5A331C" stroke-width="3" stroke-linecap="round" />
+                <!-- Little Kid Hair & Head -->
+                <circle cx="55" cy="48" r="20" fill="#FFE6D0" stroke="#5A331C" stroke-width="2.5" />
+                <path d="M35 45 C36 28, 74 28, 75 45 C70 36, 42 36, 35 45 Z" fill="#5A331C" />
+                <!-- Eyes & Smile -->
+                <circle cx="48" cy="49" r="2.3" fill="#5A331C" />
+                <circle cx="62" cy="49" r="2.3" fill="#5A331C" />
+                <ellipse cx="43" cy="54" rx="3.5" ry="2" fill="#F48C72" opacity="0.7" />
+                <ellipse cx="67" cy="54" rx="3.5" ry="2" fill="#F48C72" opacity="0.7" />
+                <path d="M49 56 Q55 61 61 56" fill="none" stroke="#5A331C" stroke-width="2" stroke-linecap="round" />
+                <!-- Arms reaching up -->
+                <path d="M41 72 L35 30" stroke="#5A331C" stroke-width="5" stroke-linecap="round" />
+                <path d="M69 72 L75 30" stroke="#5A331C" stroke-width="5" stroke-linecap="round" />
+                <!-- Shirt -->
+                <rect x="40" y="68" width="30" height="26" rx="9" fill="#F48C72" stroke="#5A331C" stroke-width="2.5" />
+                <!-- Legs -->
+                <line x1="48" y1="94" x2="46" y2="112" stroke="#5A331C" stroke-width="5" stroke-linecap="round" />
+                <line x1="62" y1="94" x2="64" y2="112" stroke="#5A331C" stroke-width="5" stroke-linecap="round" />
+              </svg>
             </div>
           </div>
         </article>
 
-        <!-- SCENE 1: Bagian 1 -->
-        <article class="scene" id="scene1" data-scene-index="1">
-          <div class="scene-tag">[01] — 28 NOVEMBER 2026</div>
+        <!-- SLIDE 3: Nyaman Mengobrol (Ilustrasi Cowok & Cewek Ngobrol di Pojok Kiri Bawah) -->
+        <article class="scene scene-chat" id="scene3" data-scene-index="3">
+          <div class="scene-tag">Bagian Kedua</div>
 
-          <blockquote class="story-quote" id="quotePart1">
-            Sejak kita mulai kenal tanggal 28 November 2026, ada satu hal yang nggak bisa aku pungkiri...
-          </blockquote>
+          <div class="warm-card">
+            <p class="script-quote" id="quotePart2">
+              ngobrol sama kamu tuh gampang bikin suasana tenang, dan jujur aja aku ngerasa nyaman banget
+            </p>
+          </div>
 
-          <div class="uptime-card">
-            <div class="uptime-label" id="uptimeLabel">Waktu berjalan sejak 28 November 2026</div>
-            <div class="uptime-grid">
-              <div class="uptime-box">
-                <span class="uptime-num" id="uptimeDays">00</span>
-                <span class="uptime-unit">Hari</span>
-              </div>
-              <div class="uptime-box">
-                <span class="uptime-num" id="uptimeHours">00</span>
-                <span class="uptime-unit">Jam</span>
-              </div>
-              <div class="uptime-box">
-                <span class="uptime-num" id="uptimeMinutes">00</span>
-                <span class="uptime-unit">Menit</span>
-              </div>
-              <div class="uptime-box">
-                <span class="uptime-num" id="uptimeSeconds">00</span>
-                <span class="uptime-unit">Detik</span>
-              </div>
+          <!-- Ilustrasi Dua Orang (Cowok & Cewek) Sedang Ngobrol di Pojok Kiri Bawah -->
+          <div class="couple-chat-corner" id="coupleChatSvg" aria-hidden="true">
+            <svg viewBox="0 0 190 120" class="couple-svg">
+              <!-- Speech Bubble -->
+              <rect x="56" y="8" width="76" height="28" rx="14" fill="#FFF3E6" stroke="#5A331C" stroke-width="2" />
+              <circle cx="80" cy="22" r="2.5" fill="#F48C72" />
+              <circle cx="94" cy="22" r="2.5" fill="#F48C72" />
+              <circle cx="108" cy="22" r="2.5" fill="#F48C72" />
+
+              <!-- Boy (Left) -->
+              <circle cx="52" cy="56" r="16" fill="#FFE6D0" stroke="#5A331C" stroke-width="2.3" />
+              <path d="M36 53 C37 38, 67 38, 68 53 C61 45, 42 46, 36 53 Z" fill="#4A2B18" />
+              <circle cx="48" cy="57" r="1.8" fill="#5A331C" />
+              <circle cx="58" cy="57" r="1.8" fill="#5A331C" />
+              <path d="M50 63 Q54 66 58 63" fill="none" stroke="#5A331C" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M34 114 C34 86, 70 86, 70 114 Z" fill="#E89A68" stroke="#5A331C" stroke-width="2.3" />
+
+              <!-- Girl (Right) -->
+              <path d="M108 60 C106 36, 152 36, 150 60 L152 94 L106 94 Z" fill="#4A2B18" />
+              <circle cx="129" cy="57" r="15.5" fill="#FFE6D0" stroke="#5A331C" stroke-width="2.3" />
+              <path d="M114 53 C119 42, 140 42, 144 53 C136 47, 121 47, 114 53 Z" fill="#4A2B18" />
+              <circle cx="123" cy="58" r="1.8" fill="#5A331C" />
+              <circle cx="133" cy="58" r="1.8" fill="#5A331C" />
+              <path d="M124 64 Q128 67 132 64" fill="none" stroke="#5A331C" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M111 114 C111 86, 147 86, 147 114 Z" fill="#F48C72" stroke="#5A331C" stroke-width="2.3" />
+            </svg>
+          </div>
+        </article>
+
+        <!-- SLIDE 4: Jagain dengan Tulus (Turun dari Atas Seperti Kertas Dibuka) -->
+        <article class="scene scene-paper" id="scene4" data-scene-index="4">
+          <div class="scene-tag">Bagian Ketiga</div>
+
+          <div class="paper-unfold-wrap">
+            <div class="paper-sheet" id="paperSheet">
+              <div class="paper-fold-top" aria-hidden="true"></div>
+              <p class="script-quote script-quote-lg" id="quotePart3">
+                Aku bukan tipe cowok yang pinter bikin kalimat manis atau banyak gaya. Tapi kalau kamu ngasih ruang, aku pengen jadi orang yang beneran jagain kamu dengan tulus
+              </p>
             </div>
           </div>
         </article>
 
-        <!-- SCENE 2: Bagian 2 -->
-        <article class="scene" id="scene2" data-scene-index="2">
-          <div class="scene-tag">[02] — RASA NYAMAN</div>
+        <!-- SLIDE 5: Ajakan Screenshot -->
+        <article class="scene scene-screenshot" id="scene5" data-scene-index="5">
+          <div class="scene-tag">Bagian Keempat</div>
 
-          <blockquote class="story-quote" id="quotePart2">
-            ...ngobrol sama kamu tuh gampang bikin suasana jadi tenang, dan jujur aja, aku ngerasa nyaman banget.
-          </blockquote>
+          <div class="warm-card screenshot-card">
+            <p class="script-quote" id="quotePart4">
+              nggak usah buru-buru dan nggak ada paksaan apa pun. Kalau bagian ini bikin kamu senyum dikit atau agak salting, cukup di- screenshot aja ya.
+            </p>
+            <div class="signoff-block">
+              <span>Untuk Asti Dewi Amanda</span>
+              <span>— Ismail Qori Pohan</span>
+            </div>
+          </div>
+        </article>
 
-          <div class="hairline-divider" aria-hidden="true"></div>
+        <!-- SLIDE 6: Akhir — Hati Besar yang Memunculkan Konfeti Saat Diklik -->
+        <article class="scene scene-heart-finale" id="scene6" data-scene-index="6">
+          <div class="scene-tag">Penutup</div>
 
-          <p class="story-reflection">
-            Nggak perlu suasana yang ribet—obrolan biasa sama kamu aja sudah cukup bikin hari terasa lebih ringan.
+          <p class="finale-instruction">Sentuh hati di bawah ini ya</p>
+
+          <button type="button" id="bigHeartBtn" class="big-heart-btn" aria-label="Sentuh Hati untuk Konfeti">
+            <svg viewBox="0 0 120 110" class="big-heart-svg" aria-hidden="true">
+              <path
+                d="M60 98 C30 76, 10 55, 10 34 C10 19, 22 8, 36.5 8 C46 8, 54.5 13, 60 20.5 C65.5 13, 74 8, 83.5 8 C98 8, 110 19, 110 34 C110 55, 90 76, 60 98 Z"
+                fill="#F07167"
+                stroke="#5A331C"
+                stroke-width="3.5"
+                stroke-linejoin="round"
+              />
+              <path d="M28 28 C31 20, 39 17, 45 19" fill="none" stroke="#FFE5CC" stroke-width="4" stroke-linecap="round" opacity="0.75" />
+            </svg>
+          </button>
+
+          <p class="finale-reaction" id="finaleReactionText">
+            Klik hatinya untuk kejutan kecil
           </p>
-        </article>
 
-        <!-- SCENE 3: Bagian 3 -->
-        <article class="scene" id="scene3" data-scene-index="3">
-          <div class="scene-tag">[03] — NIAT YANG TULUS</div>
-
-          <div class="sincere-card">
-            <blockquote class="story-quote quote-compact" id="quotePart3">
-              Aku bukan tipe cowok yang pinter bikin kalimat manis atau banyak gaya. Tapi kalau kamu ngasih ruang, aku pengen jadi orang yang beneran jagain kamu dengan tulus.
-            </blockquote>
-            <div class="card-footer-note">
-              Pelan-pelan, tanpa banyak janji berlebihan—cukup hadir dan menghargai kamu sebagaimana mestinya.
-            </div>
-          </div>
-        </article>
-
-        <!-- SCENE 4: Bagian 4 (Penutup Santai - Cukup Screenshot) -->
-        <article class="scene" id="scene4" data-scene-index="4">
-          <div class="scene-tag">[04] — PENUTUP</div>
-
-          <div class="closing-card">
-            <blockquote class="story-quote quote-compact" id="quotePart4">
-              Nggak usah buru-buru dan nggak ada paksaan apa pun. Kalau bagian ini bikin kamu senyum dikit atau agak salting, cukup di-screenshot aja ya.
-            </blockquote>
-
-            <div class="hairline-divider" aria-hidden="true"></div>
-
-            <div class="closing-signoff">
-              <span class="signoff-to">Untuk Asti Dewi Amanda</span>
-              <span class="signoff-from">— Ismail Qori Pohan</span>
-            </div>
-          </div>
-
-          <button type="button" id="replayBtn" class="btn-subtle">
-            Putar Ulang dari Opening
+          <button type="button" id="replayBtn" class="btn-warm btn-replay">
+            Ulangi dari Opening
           </button>
         </article>
 
       </div>
 
-      <!-- Calm Bottom Navigation -->
+      <!-- Bottom Navigation Footer -->
       <footer class="story-footer">
         <button type="button" id="footerPrevBtn" class="footer-nav-btn">‹ Sebelumnya</button>
-        <span class="footer-hint" id="footerHint">01 / 05</span>
+        <span class="footer-hint" id="footerHint">1 / 7</span>
         <button type="button" id="footerNextBtn" class="footer-nav-btn">Berikutnya ›</button>
       </footer>
 
