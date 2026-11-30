@@ -4,144 +4,66 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0B0E14" />
-  <title>SYS // PRIVATE — Untuk Asti Dewi Amanda</title>
+  <title>Untuk Asti Dewi Amanda — Ismail Qori Pohan</title>
 
   <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- CryptoJS (AES-256 & SHA-256) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Subtle Dark Engineering Coordinate Backdrop -->
+  <!-- Subtle Dark Cinematic Backdrop -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-grid"></div>
     <span class="ambient-glow"></span>
   </div>
 
-  <!-- Background Audio (music.mp3 prioritas utama, dengan fallback halus) -->
+  <!-- Background Audio (prioritas utama ./music.mp3) -->
   <audio id="bgMusic" loop preload="auto" src="./music.mp3"></audio>
 
-  <!-- Canvas Layer preserved for DOM compatibility -->
-  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
-
-  <!-- Main Vertical Story Container -->
+  <!-- Main Vertical Cinematic Container -->
   <main class="story-shell" id="storyShell">
+    <section class="story-screen" id="storyScreen" aria-label="Catatan untuk Asti Dewi Amanda">
 
-    <!-- ==================== 1. PRIVATE VAULT LOCK SCREEN ==================== -->
-    <section class="vault-screen" id="vaultScreen" aria-label="Private Vault">
-      <div class="vault-telemetry-bar" aria-hidden="true">
-        <span>SYS // PRIVATE</span>
-        <span>AES-256 • 28.11.2026</span>
-      </div>
-
-      <!-- Minimalist Geometric Emblem & Status -->
-      <div class="vault-mascot-wrap">
-        <svg class="mochi-svg vault-emblem" id="vaultMascot" viewBox="0 0 140 52" aria-hidden="true">
-          <line x1="10" y1="26" x2="46" y2="26" stroke="rgba(226, 165, 150, 0.25)" stroke-width="1" />
-          <circle cx="70" cy="26" r="16" fill="rgba(226, 165, 150, 0.05)" stroke="rgba(226, 165, 150, 0.45)" stroke-width="1" />
-          <circle cx="70" cy="26" r="3" fill="#E2A596" />
-          <line x1="94" y1="26" x2="130" y2="26" stroke="rgba(226, 165, 150, 0.25)" stroke-width="1" />
-        </svg>
-        <div class="mascot-bubble show" id="vaultMascotBubble">
-          Akses privat terenkripsi untuk Asti Dewi Amanda.
-        </div>
-      </div>
-
-      <div class="vault-card">
-        <div class="vault-pill">SYS // PRIVATE ARCHIVE</div>
-        <h1 class="vault-title">Untuk <span id="vaultRecipientBadge" class="highlight-text">Asti Dewi Amanda</span></h1>
-        <p class="vault-subtitle">
-          Arsip privat dari <strong id="vaultSenderBadge">Ismail Qori Pohan</strong>.
-          Masukkan kunci tanggal &amp; verifikasi singkat untuk membuka halaman.
-        </p>
-
-        <form id="vaultForm" class="vault-form" autocomplete="off">
-          <div class="field-group">
-            <label for="passcodeInput" class="field-label">[01] Passcode Rahasia</label>
-            <div class="input-wrap">
-              <input
-                type="password"
-                id="passcodeInput"
-                class="vault-input"
-                placeholder="DDMMYYYY"
-                inputmode="numeric"
-                required
-              />
-              <button type="button" id="togglePasscodeBtn" class="eye-btn" aria-label="Lihat passcode">Lihat</button>
-            </div>
-            <small class="field-hint" id="passcodeHint"></small>
-          </div>
-
-          <div class="field-group">
-            <label for="verifyAnswerInput" class="field-label">[02] Verifikasi Singkat</label>
-            <div class="verify-question-box" id="verifyQuestionText"></div>
-            <input
-              type="text"
-              id="verifyAnswerInput"
-              class="vault-input"
-              placeholder="Ketik 1 kata jawaban..."
-              required
-            />
-            <small class="field-hint" id="verifyHint"></small>
-          </div>
-
-          <div class="vault-error" id="vaultError" role="alert" aria-live="polite"></div>
-
-          <button type="submit" id="unlockBtn" class="btn-primary btn-unlock">
-            <span>Buka Halaman Privat</span>
-          </button>
-        </form>
-      </div>
-    </section>
-
-    <!-- ==================== 2. CALM TELEMETRY-ROMANTIC LOG ==================== -->
-    <section class="story-screen is-hidden" id="storyScreen" aria-label="Private Story Dashboard">
-      <!-- Subtle Layer preserved for DOM compatibility -->
-      <div class="particle-layer" id="particleLayer" aria-hidden="true"></div>
-
-      <!-- Top HUD: Manual Step Progress + Quiet Audio Controls -->
+      <!-- Top HUD: Minimal Step Progress + Quiet Audio Controls -->
       <header class="story-hud">
-        <div class="progress-track" id="progressTrack" role="tablist" aria-label="Navigasi Halaman">
-          <button type="button" class="progress-seg" data-scene="0" aria-label="Bagian 1"><span class="progress-fill"></span></button>
-          <button type="button" class="progress-seg" data-scene="1" aria-label="Bagian 2"><span class="progress-fill"></span></button>
-          <button type="button" class="progress-seg" data-scene="2" aria-label="Bagian 3"><span class="progress-fill"></span></button>
-          <button type="button" class="progress-seg" data-scene="3" aria-label="Bagian 4"><span class="progress-fill"></span></button>
-          <button type="button" class="progress-seg" data-scene="4" aria-label="Bagian 5"><span class="progress-fill"></span></button>
+        <div class="progress-track" id="progressTrack" role="tablist" aria-label="Navigasi Bagian">
+          <button type="button" class="progress-seg is-current" data-scene="0" aria-label="Opening"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="1" aria-label="Bagian 1"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="2" aria-label="Bagian 2"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="3" aria-label="Bagian 3"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="4" aria-label="Bagian 4"><span class="progress-fill"></span></button>
         </div>
 
         <div class="hud-bar">
           <div class="hud-identity">
-            <span class="hud-avatar" aria-hidden="true">01</span>
+            <span class="hud-dot" aria-hidden="true"></span>
             <div class="hud-meta">
-              <span class="hud-name" id="hudStoryTitle">SYS // PRIVATE</span>
-              <span class="hud-sub" id="hudStatusText">Manual • <span id="sceneCounter">01/05</span></span>
+              <span class="hud-name" id="hudRecipient">Asti Dewi Amanda</span>
+              <span class="hud-sub" id="hudCounter">OPENING • 01 / 05</span>
             </div>
           </div>
 
           <div class="hud-controls">
-            <button type="button" id="musicModeBtn" class="hud-btn" aria-label="Pemutar YouTube dan Link Lagu" title="Pemutar YouTube">YouTube</button>
-            <button type="button" id="playPauseBtn" class="hud-btn" aria-label="Putar atau Jeda Musik" title="Putar / Jeda Musik">Jeda</button>
-            <button type="button" id="soundToggleBtn" class="hud-btn" aria-label="Suara On atau Off" title="Suara On / Off">Suara: On</button>
-            <button type="button" id="relockBtn" class="hud-btn" aria-label="Kunci Kembali" title="Kunci Arsip">Kunci</button>
+            <button type="button" id="musicModeBtn" class="hud-btn" aria-label="Opsi YouTube" title="YouTube">YouTube</button>
+            <button type="button" id="playPauseBtn" class="hud-btn" aria-label="Putar atau Jeda Musik" title="Putar / Jeda Musik">Putar</button>
+            <button type="button" id="soundToggleBtn" class="hud-btn is-active" aria-label="Suara On atau Off" title="Suara On / Off">Suara: On</button>
           </div>
         </div>
       </header>
 
-      <!-- Collapsible YouTube & Audio Backup Panel -->
+      <!-- Collapsible YouTube & Audio Backup Drawer -->
       <aside class="yt-music-panel is-hidden" id="ytMusicPanel" aria-label="Pemutar Musik dan YouTube">
         <div class="yt-panel-head">
-          <span class="yt-panel-status" id="audioSourceStatus">AUDIO // Memutar music.mp3</span>
+          <span class="yt-panel-status" id="audioSourceStatus">AUDIO // Siap memutar music.mp3</span>
           <button type="button" id="closeYtPanelBtn" class="yt-close-btn" aria-label="Tutup panel lagu">Tutup</button>
         </div>
-        <div class="yt-embed-wrap" id="ytEmbedWrap">
+        <div class="yt-embed-wrap">
           <iframe
             id="ytPlayerFrame"
-            title="YouTube Lagu Spesial"
+            title="Lagu YouTube"
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen
@@ -159,31 +81,44 @@
         </div>
       </aside>
 
-      <!-- Inert tap zones preserved for DOM compatibility -->
-      <div class="tap-zone tap-zone-prev" id="tapPrev" aria-hidden="true"></div>
-      <div class="tap-zone tap-zone-next" id="tapNext" aria-hidden="true"></div>
-
-      <!-- Quiet Status Strip -->
-      <div class="mascot-stage" id="mascotStage">
-        <svg class="mochi-svg status-emblem" id="mochiMascot" data-mood="calm" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" fill="none" stroke="rgba(226, 165, 150, 0.35)" stroke-width="1" />
-          <circle class="emblem-pulse" cx="12" cy="12" r="2.8" fill="#E2A596" />
-        </svg>
-        <div class="mascot-bubble" id="mascotBubble">Baca dengan tenang, tanpa timer otomatis.</div>
-      </div>
-
-      <!-- 5 Scenes Viewport -->
+      <!-- 5 Cinematic Scenes Viewport -->
       <div class="scenes-viewport" id="scenesViewport">
 
-        <!-- SCENE 1: Time Telemetry & Intro -->
-        <article class="scene is-active" id="scene1" data-scene-index="0">
-          <div class="scene-badge">[01] // TIME TELEMETRY</div>
-          <h2 class="kinetic-title" id="scene1Greeting">
-            Halo Asti Dewi Amanda...
-          </h2>
+        <!-- SCENE 0: Opening Sinematik -->
+        <article class="scene scene-opening is-active" id="scene0" data-scene-index="0">
+          <div class="cinema-frame">
+            <div class="scene-meta-line">
+              <span>28 · 11 · 2026</span>
+              <span class="meta-sep"></span>
+              <span>CATATAN SINGKAT</span>
+            </div>
+
+            <div class="opening-copy">
+              <h1 class="opening-title" id="openingLine1">Untuk Asti Dewi Amanda</h1>
+              <p class="opening-subtitle" id="openingLine2">Dari Ismail Qori Pohan — pelan-pelan aja bacanya.</p>
+            </div>
+
+            <div class="hairline-divider" aria-hidden="true"></div>
+
+            <div class="opening-action">
+              <button type="button" id="startStoryBtn" class="btn-cinema">
+                <span>Mulai Baca</span>
+              </button>
+              <span class="audio-hint-caption" id="audioHintCaption">musik latar akan menyala pelan saat mulai</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- SCENE 1: Bagian 1 -->
+        <article class="scene" id="scene1" data-scene-index="1">
+          <div class="scene-tag">[01] — 28 NOVEMBER 2026</div>
+
+          <blockquote class="story-quote" id="quotePart1">
+            Sejak kita mulai kenal tanggal 28 November 2026, ada satu hal yang nggak bisa aku pungkiri...
+          </blockquote>
 
           <div class="uptime-card">
-            <div class="uptime-label" id="uptimeLabel">Durasi sejak pertemuan pertama (28 November 2026)</div>
+            <div class="uptime-label" id="uptimeLabel">Waktu berjalan sejak 28 November 2026</div>
             <div class="uptime-grid">
               <div class="uptime-box">
                 <span class="uptime-num" id="uptimeDays">00</span>
@@ -202,134 +137,58 @@
                 <span class="uptime-unit">Detik</span>
               </div>
             </div>
-            <p class="uptime-caption">
-              "Dari belajar bawa traktor sampai malam di bioskop yang masih teringat jelas."
-            </p>
-          </div>
-
-          <div class="note-pill" id="introNoteCard"></div>
-        </article>
-
-        <!-- SCENE 2: 5 Field Notes / Compliments -->
-        <article class="scene" id="scene2" data-scene-index="1">
-          <div class="scene-badge">[02] // FIELD NOTES</div>
-
-          <div class="kinetic-lyrics">
-            <p class="lyric-line lyric-1">Lima Catatan Kecil</p>
-            <p class="lyric-line lyric-2">
-              Hal-hal tentang kamu yang bikin aku <span class="underline-peach">ingin bersikap lebih tulus.</span>
-            </p>
-          </div>
-
-          <div class="bubbles-header">
-            <span>Ketuk nomor [01]–[05] untuk membaca</span>
-            <span class="bubble-progress" id="bubbleProgress">0 / 5</span>
-          </div>
-
-          <div class="bubbles-arena" id="bubblesArena"></div>
-
-          <div class="compliment-reveal" id="complimentReveal">
-            <span class="compliment-tag">NOTE LOG</span>
-            <p class="compliment-text" id="complimentText">Pilih salah satu catatan di atas.</p>
           </div>
         </article>
 
-        <!-- SCENE 3: Signal Telemetry -->
-        <article class="scene" id="scene3" data-scene-index="2">
-          <div class="scene-badge">[03] // SIGNAL LOG</div>
-          <h2 class="scene-heading">Indikator Perhatian &amp; Ketenangan</h2>
+        <!-- SCENE 2: Bagian 2 -->
+        <article class="scene" id="scene2" data-scene-index="2">
+          <div class="scene-tag">[02] — RASA NYAMAN</div>
 
-          <div class="meter-stack">
-            <div class="meter-card">
-              <div class="meter-top">
-                <span class="meter-label">Kesungguhan Perhatian</span>
-                <span class="meter-badge badge-overload">99.9% • Konsisten</span>
-              </div>
-              <div class="meter-bar">
-                <div class="meter-fill meter-fill-kangen" id="meterKangen"></div>
-              </div>
-            </div>
-
-            <div class="meter-card">
-              <div class="meter-top">
-                <span class="meter-label">Ketenangan Saat Mengingatmu</span>
-                <span class="meter-badge badge-salting">Hangat &amp; Stabil</span>
-              </div>
-              <div class="ecg-wrap" aria-hidden="true">
-                <svg class="ecg-svg" viewBox="0 0 260 44" preserveAspectRatio="none">
-                  <path class="ecg-path" d="M0 24 L42 24 L54 24 L61 14 L69 32 L77 18 L85 26 L94 24 L138 24 L148 24 L155 12 L163 34 L171 16 L179 27 L188 24 L260 24" fill="none" stroke="#E2A596" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-              <div class="meter-bar">
-                <div class="meter-fill meter-fill-sanity" id="meterSanity"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="kangen-action-wrap">
-            <button type="button" id="sendKangenBtn" class="btn-primary btn-kangen">
-              <span>Catat Sinyal Kecil</span>
-            </button>
-            <div class="kangen-counter" id="kangenCounter">Sinyal tercatat: 0x</div>
-          </div>
-        </article>
-
-        <!-- SCENE 4: 3 Private Passes / Vouchers -->
-        <article class="scene" id="scene4" data-scene-index="3">
-          <div class="scene-badge">[04] // PRIVATE PASSES</div>
-          <h2 class="scene-heading">Pilih Voucher Spesialmu</h2>
-
-          <div class="vouchers-list" id="vouchersList"></div>
-
-          <div class="voucher-claim-box is-hidden" id="voucherClaimBox">
-            <p class="voucher-claim-preview" id="voucherPreviewText"></p>
-            <a href="#" target="_blank" rel="noopener noreferrer" id="voucherWaBtn" class="btn-wa">
-              <span>Klaim ke WhatsApp Ismail Qori Pohan</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- SCENE 5: Secret Letter & Unhurried Structured Closing Question -->
-        <article class="scene" id="scene5" data-scene-index="4">
-          <div class="scene-badge">[05] // PRIVATE LETTER</div>
-
-          <div class="secret-letter-card" id="secretLetterCard">
-            <div class="letter-header">SURAT UNTUK ASTI DEWI AMANDA</div>
-            <p class="letter-body" id="secretLetterText"></p>
-          </div>
+          <blockquote class="story-quote" id="quotePart2">
+            ...ngobrol sama kamu tuh gampang bikin suasana jadi tenang, dan jujur aja, aku ngerasa nyaman banget.
+          </blockquote>
 
           <div class="hairline-divider" aria-hidden="true"></div>
 
-          <h2 class="finale-question" id="finaleQuestionText"></h2>
+          <p class="story-reflection">
+            Nggak perlu suasana yang ribet—obrolan biasa sama kamu aja sudah cukup bikin hari terasa lebih ringan.
+          </p>
+        </article>
 
-          <div class="finale-arena" id="finaleArena">
-            <div class="finale-options" id="finaleOptions" role="radiogroup" aria-label="Pilihan jawaban">
-              <button type="button" class="finale-option-btn" data-choice="Makan malam di tempat rahasia">
-                <span class="option-code">[A]</span>
-                <span>Makan malam di tempat rahasia</span>
-              </button>
-              <button type="button" class="finale-option-btn" data-choice="Ngobrol santai berdua dulu">
-                <span class="option-code">[B]</span>
-                <span>Ngobrol santai berdua dulu</span>
-              </button>
-              <button type="button" id="btnNo" class="finale-option-btn btn-no" data-choice="Nanti kita atur waktunya">
-                <span class="option-code">[C]</span>
-                <span>Nanti kita atur waktunya</span>
-              </button>
+        <!-- SCENE 3: Bagian 3 -->
+        <article class="scene" id="scene3" data-scene-index="3">
+          <div class="scene-tag">[03] — NIAT YANG TULUS</div>
+
+          <div class="sincere-card">
+            <blockquote class="story-quote quote-compact" id="quotePart3">
+              Aku bukan tipe cowok yang pinter bikin kalimat manis atau banyak gaya. Tapi kalau kamu ngasih ruang, aku pengen jadi orang yang beneran jagain kamu dengan tulus.
+            </blockquote>
+            <div class="card-footer-note">
+              Pelan-pelan, tanpa banyak janji berlebihan—cukup hadir dan menghargai kamu sebagaimana mestinya.
             </div>
-            <button type="button" id="btnYes" class="btn-primary btn-yes" disabled>
-              Pilih salah satu jawaban di atas
-            </button>
+          </div>
+        </article>
+
+        <!-- SCENE 4: Bagian 4 (Penutup Santai - Cukup Screenshot) -->
+        <article class="scene" id="scene4" data-scene-index="4">
+          <div class="scene-tag">[04] — PENUTUP</div>
+
+          <div class="closing-card">
+            <blockquote class="story-quote quote-compact" id="quotePart4">
+              Nggak usah buru-buru dan nggak ada paksaan apa pun. Kalau bagian ini bikin kamu senyum dikit atau agak salting, cukup di-screenshot aja ya.
+            </blockquote>
+
+            <div class="hairline-divider" aria-hidden="true"></div>
+
+            <div class="closing-signoff">
+              <span class="signoff-to">Untuk Asti Dewi Amanda</span>
+              <span class="signoff-from">— Ismail Qori Pohan</span>
+            </div>
           </div>
 
-          <div class="finale-celebrated is-hidden" id="finaleCelebrated">
-            <div class="celebrate-banner" id="finaleBannerText"></div>
-            <p class="finale-wa-preview" id="finaleWaPreview"></p>
-            <a href="#" target="_blank" rel="noopener noreferrer" id="finaleWaBtn" class="btn-wa btn-wa-finale">
-              <span id="finaleWaLabel">Kirim Pesan ke WhatsApp Ismail Qori Pohan</span>
-            </a>
-            <button type="button" id="changeChoiceBtn" class="btn-secondary-subtle">Ubah Pilihan Jawaban</button>
-          </div>
+          <button type="button" id="replayBtn" class="btn-subtle">
+            Putar Ulang dari Opening
+          </button>
         </article>
 
       </div>
@@ -337,11 +196,11 @@
       <!-- Calm Bottom Navigation -->
       <footer class="story-footer">
         <button type="button" id="footerPrevBtn" class="footer-nav-btn">‹ Sebelumnya</button>
-        <span class="footer-hint" id="footerHint">Halaman 01 / 05</span>
+        <span class="footer-hint" id="footerHint">01 / 05</span>
         <button type="button" id="footerNextBtn" class="footer-nav-btn">Berikutnya ›</button>
       </footer>
-    </section>
 
+    </section>
   </main>
 
   <script src="./app.js"></script>
