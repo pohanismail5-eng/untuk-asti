@@ -21,22 +21,22 @@ const CONFIG = {
   youtubeVideoId: "pYmnkZPQs3E",
   musicSrc: "./music.mp3", // Prioritas utama file audio lokal music.mp3 di folder proyek
 
-  // Properti kompatibilitas UI lock screen
+  // Properti UI lock screen
   vaultRecipientNickname: "Asti Dewi Amanda",
   passcodeHint: "Clue: Tanggal pertama ketemu, nyetir traktor, dan malamnya nangis di bioskop karena inget orang tua (DDMMYYYY).",
   verifyQuestion: "Tempat nangisnya di mana?",
   verifyHint: "Clue: Tanggal pertama ketemu, nyetir traktor, dan malamnya nangis di bioskop karena inget orang tua (DDMMYYYY). Tempat nangisnya di mana?",
 
-  // Navigasi tenang: mode manual aktif secara default; jika mode Auto dinyalakan, ritmenya pelan (ms)
-  sceneDurationsMs: [18000, 22000, 18000, 22000, 0],
+  // Tidak ada auto-advance: setiap bagian menunggu interaksi sadar pengguna
+  sceneDurationsMs: [0, 0, 0, 0, 0],
 
   // 5 node bernomor untuk Scene 2 (teks pujian tersimpan terenkripsi di encryptedPayload)
   bubbleStyles: [
-    { emoji: "01", label: "01", color: "#E2A596" },
-    { emoji: "02", label: "02", color: "#D8B4A0" },
-    { emoji: "03", label: "03", color: "#E2A596" },
-    { emoji: "04", label: "04", color: "#D8B4A0" },
-    { emoji: "05", label: "05", color: "#E2A596" }
+    { emoji: "[01]", label: "01", color: "#E2A596" },
+    { emoji: "[02]", label: "02", color: "#E2A596" },
+    { emoji: "[03]", label: "03", color: "#E2A596" },
+    { emoji: "[04]", label: "04", color: "#E2A596" },
+    { emoji: "[05]", label: "05", color: "#E2A596" }
   ]
 };
 
@@ -44,7 +44,7 @@ const CONFIG = {
 const SECURITY = {
   verifyAnswerHash: "5af31aab28005370748a64c68a0e6cd48fe949b5fe0be80a1015e29ab5bb7e3a",
   encryptedPayload:
-    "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"
+    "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"
 };
 
 /* ==========================================================================
@@ -91,6 +91,11 @@ window.generateEncryptedData = function generateEncryptedData(customData, passco
     ],
     secretLetter: "Isi surat rahasia...",
     finaleQuestion: "Pertanyaan penutup...",
+    finaleOptions: [
+      "Makan malam di tempat rahasia",
+      "Ngobrol santai berdua dulu",
+      "Nanti kita atur waktunya"
+    ],
     waReplyYesText: "Pesan balasan WhatsApp..."
   };
 
@@ -121,6 +126,7 @@ window.generateEncryptedData = function generateEncryptedData(customData, passco
 const SoundEngine = (() => {
   let ctx = null;
   let enabled = true;
+  let musicPausedByUser = false;
   let synthLoopTimer = null;
   let usingMp3 = false;
   let localAudioFailed = false;
@@ -139,7 +145,7 @@ const SoundEngine = (() => {
       localAudioFailed = true;
       usingMp3 = false;
       updateAudioStatus("AUDIO // Synth lembut aktif (atau buka YouTube)");
-      if (enabled && state.unlockedData) {
+      if (enabled && !musicPausedByUser && state.unlockedData) {
         startMusicBoxFallback();
       }
     });
@@ -171,7 +177,7 @@ const SoundEngine = (() => {
     return ctx;
   }
 
-  function playTone(freq, duration = 0.14, type = "sine", gainVal = 0.045, delay = 0) {
+  function playTone(freq, duration = 0.14, type = "sine", gainVal = 0.04, delay = 0) {
     if (!enabled) return;
     const audioCtx = ensureContext();
     if (!audioCtx) return;
@@ -193,12 +199,12 @@ const SoundEngine = (() => {
   }
 
   function startMusicBoxFallback() {
-    if (synthLoopTimer || !enabled || usingMp3) return;
+    if (synthLoopTimer || !enabled || musicPausedByUser || usingMp3) return;
     ensureContext();
     synthLoopTimer = setInterval(() => {
-      if (!enabled || usingMp3) return;
+      if (!enabled || musicPausedByUser || usingMp3) return;
       const hz = melodyHz[noteStep % melodyHz.length];
-      playTone(hz, 0.7, "sine", 0.022);
+      playTone(hz, 0.7, "sine", 0.02);
       noteStep += 1;
     }, 680);
   }
@@ -211,7 +217,7 @@ const SoundEngine = (() => {
   }
 
   async function startMusic() {
-    if (!enabled) return;
+    if (!enabled || musicPausedByUser) return;
     if (bgMusicEl && !localAudioFailed && bgMusicEl.error === null) {
       try {
         await bgMusicEl.play();
@@ -220,7 +226,7 @@ const SoundEngine = (() => {
         updateAudioStatus("AUDIO // Memutar music.mp3");
         return;
       } catch {
-        // Autoplay ditunda browser atau music.mp3 belum siap -> fallback lembut
+        // Autoplay tertunda atau music.mp3 belum siap -> fallback lembut
       }
     }
     usingMp3 = false;
@@ -233,9 +239,21 @@ const SoundEngine = (() => {
     stopMusicBoxFallback();
   }
 
+  function setMusicPausedByUser(paused) {
+    musicPausedByUser = paused;
+    if (musicPausedByUser) {
+      pauseMusic();
+      updateAudioStatus("AUDIO // Musik dijeda");
+    } else if (enabled) {
+      startMusic();
+    }
+    return !musicPausedByUser;
+  }
+
   function setEnabled(nextState) {
     enabled = nextState;
     if (enabled) {
+      musicPausedByUser = false;
       startMusic();
     } else {
       pauseMusic();
@@ -246,24 +264,26 @@ const SoundEngine = (() => {
 
   return {
     isEnabled: () => enabled,
+    isMusicPaused: () => musicPausedByUser,
     isPlayingMp3: () => usingMp3 && bgMusicEl && !bgMusicEl.paused,
     setEnabled,
+    setMusicPausedByUser,
     startMusic,
     pauseMusic,
     updateAudioStatus,
     playUnlock() {
-      [440.0, 523.25, 659.25].forEach((f, i) => playTone(f, 0.25, "sine", 0.04, i * 0.09));
+      [440.0, 523.25, 659.25].forEach((f, i) => playTone(f, 0.25, "sine", 0.035, i * 0.09));
     },
     playPop() {
-      playTone(587.33, 0.1, "sine", 0.035, 0);
+      playTone(587.33, 0.1, "sine", 0.03, 0);
     },
     playHeart() {
-      playTone(523.25, 0.16, "sine", 0.04, 0);
-      playTone(659.25, 0.2, "sine", 0.035, 0.08);
+      playTone(523.25, 0.16, "sine", 0.035, 0);
+      playTone(659.25, 0.2, "sine", 0.03, 0.08);
     },
     playCelebrate() {
       [440.0, 523.25, 659.25, 783.99].forEach((f, i) =>
-        playTone(f, 0.3, "sine", 0.04, i * 0.1)
+        playTone(f, 0.28, "sine", 0.035, i * 0.1)
       );
     }
   };
@@ -275,16 +295,13 @@ const SoundEngine = (() => {
 const state = {
   unlockedData: null,
   currentScene: 0,
-  isPlaying: false, // Default: mode baca manual yang tenang
-  sceneElapsedMs: 0,
-  lastTickTs: 0,
-  rafId: null,
   uptimeIntervalId: null,
   poppedCount: 0,
   openedNoteIndexes: new Set(),
   kangenCount: 0,
   celebrated: false,
-  selectedVoucher: null
+  selectedVoucher: null,
+  selectedFinaleOption: null
 };
 
 const el = {
@@ -359,12 +376,15 @@ const el = {
   secretLetterText: document.getElementById("secretLetterText"),
   finaleQuestionText: document.getElementById("finaleQuestionText"),
   finaleArena: document.getElementById("finaleArena"),
+  finaleOptions: document.getElementById("finaleOptions"),
   btnYes: document.getElementById("btnYes"),
   btnNo: document.getElementById("btnNo"),
   finaleCelebrated: document.getElementById("finaleCelebrated"),
   finaleBannerText: document.getElementById("finaleBannerText"),
+  finaleWaPreview: document.getElementById("finaleWaPreview"),
   finaleWaBtn: document.getElementById("finaleWaBtn"),
-  finaleWaLabel: document.getElementById("finaleWaLabel")
+  finaleWaLabel: document.getElementById("finaleWaLabel"),
+  changeChoiceBtn: document.getElementById("changeChoiceBtn")
 };
 
 /* ==========================================================================
@@ -437,6 +457,7 @@ el.vaultForm.addEventListener("submit", (e) => {
    ========================================================================== */
 function openStoryDashboard() {
   SoundEngine.playUnlock();
+  SoundEngine.setMusicPausedByUser(false);
   SoundEngine.startMusic();
 
   if (el.ytExternalLink) el.ytExternalLink.href = CONFIG.youtubeUrl;
@@ -447,24 +468,24 @@ function openStoryDashboard() {
   el.vaultScreen.classList.add("is-hidden");
   el.storyScreen.classList.remove("is-hidden");
 
-  state.isPlaying = false;
   state.celebrated = false;
   state.kangenCount = 0;
   state.selectedVoucher = null;
-  el.kangenCounter.textContent = "Sinyal terkirim: 0x";
+  state.selectedFinaleOption = null;
+  el.kangenCounter.textContent = "Sinyal tercatat: 0x";
 
+  updateAudioButtons();
   goToScene(0);
-  startStoryLoop();
 }
 
 function relockVault() {
-  stopStoryLoop();
   clearInterval(state.uptimeIntervalId);
   SoundEngine.pauseMusic();
   closeYtMusicPanel(true);
 
   state.unlockedData = null;
   state.selectedVoucher = null;
+  state.selectedFinaleOption = null;
   el.passcodeInput.value = "";
   el.verifyAnswerInput.value = "";
   el.vaultError.textContent = "";
@@ -502,20 +523,25 @@ function buildWhatsAppUrl(waNumber, messageText) {
   return `https://wa.me/${cleanWa}?text=${encodeURIComponent(messageText)}`;
 }
 
-function updateFinaleWaLink(data, declined = false) {
-  if (!data || !el.finaleWaBtn) return;
-  const senderLabel = data.senderName || CONFIG.senderName;
-  const targetLabel = data.recipientName || CONFIG.targetName;
-  const targetPhone = data.recipientWhatsappNumber || CONFIG.targetWhatsapp;
+function composeFinaleMessage(data) {
+  const senderLabel = data?.senderName || CONFIG.senderName;
+  const targetLabel = data?.recipientName || CONFIG.targetName;
+  const targetPhone = data?.recipientWhatsappNumber || CONFIG.targetWhatsapp;
+  const chosen = state.selectedFinaleOption || "Makan malam di tempat rahasia";
   const voucherPart = state.selectedVoucher
-    ? `\n\nVoucher yang aku pilih: ${state.selectedVoucher.title} (${state.selectedVoucher.desc}).`
+    ? `\nVoucher dipilih: ${state.selectedVoucher.title} (${state.selectedVoucher.desc}).`
     : "";
 
-  const message = declined
-    ? `Halo ${senderLabel} (+62 853-2308-5893), ini ${targetLabel} (${targetPhone}). Aku sudah baca pesannya, nanti aku kabari lagi kalau waktunya sudah pas.${voucherPart}`
-    : `${data.waReplyYesText}${voucherPart}`;
+  return `Halo ${senderLabel} (+62 853-2308-5893), ini ${targetLabel} (${targetPhone}). Soal pertanyaan setelah 28 November 2026 kemarin, jawabanku: "${chosen}".${voucherPart}`;
+}
 
+function updateFinaleWaLink(data) {
+  if (!data || !el.finaleWaBtn) return;
+  const message = composeFinaleMessage(data);
   el.finaleWaBtn.href = buildWhatsAppUrl(data.whatsappNumber || CONFIG.senderWhatsapp, message);
+  if (el.finaleWaPreview) {
+    el.finaleWaPreview.textContent = `Pratinjau pesan: "${message}"`;
+  }
 }
 
 function hydrateScenesWithSecretData(data) {
@@ -533,18 +559,13 @@ function hydrateScenesWithSecretData(data) {
   // Scene 4: 3 Private Passes
   renderVouchers(data.vouchers || [], data.whatsappNumber || CONFIG.senderWhatsapp, data);
 
-  // Scene 5: Secret letter & calm finale
+  // Scene 5: Secret letter & structured calm finale
   el.secretLetterText.textContent = data.secretLetter;
   el.finaleQuestionText.textContent = data.finaleQuestion;
-  el.finaleWaLabel.textContent = `Kirim Pesan ke WhatsApp ${data.senderName || CONFIG.senderName}`;
+  el.finaleWaLabel.textContent = `Kirim ke WhatsApp ${data.senderName || CONFIG.senderName}`;
 
-  updateFinaleWaLink(data, false);
-
-  el.finaleArena.classList.remove("is-hidden");
-  el.finaleCelebrated.classList.add("is-hidden");
-  if (el.finaleBannerText) {
-    el.finaleBannerText.textContent = "Terima kasih sudah membaca sampai akhir.";
-  }
+  resetFinaleOptions();
+  updateFinaleWaLink(data);
 }
 
 function sanitizeWaNumber(num) {
@@ -564,17 +585,20 @@ function setMascot(mood, message) {
 }
 
 /* ==========================================================================
-   4. CALM STORY NAVIGATION ENGINE (Manual-First, Optional Auto Mode)
+   4. MANUAL CALM NAVIGATION ENGINE (Zero Auto-Advance)
    ========================================================================== */
 function goToScene(index) {
   const total = el.scenes.length;
   const clamped = Math.max(0, Math.min(total - 1, index));
   state.currentScene = clamped;
-  state.sceneElapsedMs = 0;
 
   el.scenes.forEach((sc, idx) => {
     sc.classList.toggle("is-active", idx === clamped);
   });
+
+  if (el.scenesViewport) {
+    el.scenesViewport.scrollTop = 0;
+  }
 
   el.progressSegs.forEach((seg, idx) => {
     const fill = seg.querySelector(".progress-fill");
@@ -595,13 +619,13 @@ function goToScene(index) {
 function onEnterScene(idx) {
   switch (idx) {
     case 0:
-      setMascot("calm", "01 • Meninjau waktu sejak 28 November 2026.");
+      setMascot("calm", "[01] Meninjau waktu sejak 28 November 2026.");
       break;
     case 1:
-      setMascot("calm", "02 • Ketuk nomor 01–05 untuk membaca setiap catatan.");
+      setMascot("calm", "[02] Ketuk [01]–[05] untuk membaca catatan dengan tenang.");
       break;
     case 2:
-      setMascot("calm", "03 • Indikator perhatian yang tenang dan konsisten.");
+      setMascot("calm", "[03] Indikator perhatian yang tenang dan konsisten.");
       el.meterKangen.style.width = "0%";
       el.meterSanity.style.width = "0%";
       setTimeout(() => {
@@ -610,14 +634,14 @@ function onEnterScene(idx) {
       }, 120);
       break;
     case 3:
-      setMascot("calm", "04 • Pilih satu voucher kapan pun kamu mau.");
+      setMascot("calm", "[04] Pilih voucher bila ingin digunakan kapan pun.");
       break;
     case 4:
       setMascot(
         "calm",
         state.celebrated
-          ? "05 • Terima kasih sudah meluangkan waktu membaca."
-          : "05 • Tidak perlu terburu-buru, jawab dengan tenang."
+          ? "[05] Pesan siap dikirim saat kamu menekan tombol WhatsApp."
+          : "[05] Baca pelan-pelan dan pilih jawabanmu tanpa terburu-buru."
       );
       break;
   }
@@ -626,56 +650,18 @@ function onEnterScene(idx) {
 function updateHudStatus() {
   const idx = state.currentScene;
   const stepStr = `${String(idx + 1).padStart(2, "0")}/05`;
-  const duration = CONFIG.sceneDurationsMs[idx];
-  const modeLabel = state.isPlaying && duration > 0 ? "Auto Pelan" : "Mode Tenang";
-
   if (el.sceneCounter) el.sceneCounter.textContent = stepStr;
-  el.hudStatusText.textContent = `${modeLabel} • ${stepStr}`;
-  el.playPauseBtn.textContent = state.isPlaying ? "Auto" : "Manual";
-  el.playPauseBtn.classList.toggle("is-active", state.isPlaying);
-  el.footerHint.textContent = `Navigasi santai • ${String(idx + 1).padStart(2, "0")} / 05`;
+  el.hudStatusText.textContent = `Manual • ${stepStr}`;
+  el.footerHint.textContent = `Halaman ${String(idx + 1).padStart(2, "0")} / 05`;
 }
 
-function startStoryLoop() {
-  stopStoryLoop();
-  state.lastTickTs = performance.now();
-
-  const frame = (now) => {
-    const dt = now - state.lastTickTs;
-    state.lastTickTs = now;
-
-    const duration = CONFIG.sceneDurationsMs[state.currentScene];
-    const activeFill = el.progressSegs[state.currentScene]?.querySelector(".progress-fill");
-
-    if (state.isPlaying && duration > 0) {
-      state.sceneElapsedMs += dt;
-      const ratio = Math.min(1, state.sceneElapsedMs / duration);
-      if (activeFill) activeFill.style.width = `${(ratio * 100).toFixed(2)}%`;
-
-      if (state.sceneElapsedMs >= duration && state.currentScene < el.scenes.length - 1) {
-        goToScene(state.currentScene + 1);
-      }
-    } else if (activeFill) {
-      activeFill.style.width = "100%";
-    }
-
-    state.rafId = requestAnimationFrame(frame);
-  };
-
-  state.rafId = requestAnimationFrame(frame);
-}
-
-function stopStoryLoop() {
-  if (state.rafId) {
-    cancelAnimationFrame(state.rafId);
-    state.rafId = null;
-  }
-}
-
-function togglePlayPause(forceState) {
-  state.isPlaying = typeof forceState === "boolean" ? forceState : !state.isPlaying;
-  state.sceneElapsedMs = 0;
-  updateHudStatus();
+function updateAudioButtons() {
+  const enabled = SoundEngine.isEnabled();
+  const paused = SoundEngine.isMusicPaused();
+  el.soundToggleBtn.textContent = enabled ? "Suara: On" : "Suara: Off";
+  el.soundToggleBtn.classList.toggle("is-active", enabled);
+  el.playPauseBtn.textContent = paused || !enabled ? "Putar" : "Jeda";
+  el.playPauseBtn.classList.toggle("is-active", !paused && enabled);
 }
 
 // HUD & Footer Navigation Listeners
@@ -686,33 +672,39 @@ if (el.musicModeBtn) {
       openYtMusicPanel();
     } else {
       closeYtMusicPanel(true);
-      if (SoundEngine.isEnabled()) SoundEngine.startMusic();
+      if (SoundEngine.isEnabled() && !SoundEngine.isMusicPaused()) SoundEngine.startMusic();
     }
   });
 }
 if (el.closeYtPanelBtn) {
   el.closeYtPanelBtn.addEventListener("click", () => {
     closeYtMusicPanel(true);
-    if (SoundEngine.isEnabled()) SoundEngine.startMusic();
+    if (SoundEngine.isEnabled() && !SoundEngine.isMusicPaused()) SoundEngine.startMusic();
   });
 }
 if (el.retryLocalAudioBtn) {
   el.retryLocalAudioBtn.addEventListener("click", () => {
     closeYtMusicPanel(true);
-    if (!SoundEngine.isEnabled()) {
-      SoundEngine.setEnabled(true);
-      el.soundToggleBtn.textContent = "🔊";
-    } else {
-      SoundEngine.startMusic();
-    }
+    SoundEngine.setEnabled(true);
+    SoundEngine.setMusicPausedByUser(false);
+    updateAudioButtons();
   });
 }
 
-el.playPauseBtn.addEventListener("click", () => togglePlayPause());
-el.soundToggleBtn.addEventListener("click", () => {
-  const next = SoundEngine.setEnabled(!SoundEngine.isEnabled());
-  el.soundToggleBtn.textContent = next ? "🔊" : "🔇";
+el.playPauseBtn.addEventListener("click", () => {
+  if (!SoundEngine.isEnabled()) {
+    SoundEngine.setEnabled(true);
+  } else {
+    SoundEngine.setMusicPausedByUser(!SoundEngine.isMusicPaused());
+  }
+  updateAudioButtons();
 });
+
+el.soundToggleBtn.addEventListener("click", () => {
+  SoundEngine.setEnabled(!SoundEngine.isEnabled());
+  updateAudioButtons();
+});
+
 el.relockBtn.addEventListener("click", relockVault);
 
 el.progressSegs.forEach((seg, idx) => {
@@ -721,11 +713,12 @@ el.progressSegs.forEach((seg, idx) => {
 el.footerPrevBtn.addEventListener("click", () => goToScene(state.currentScene - 1));
 el.footerNextBtn.addEventListener("click", () => goToScene(state.currentScene + 1));
 
-// Pastikan music.mp3 mulai saat interaksi pertama jika autoplay tertahan
+// Mulai music.mp3 pada interaksi pertama bila autoplay tertunda
 document.addEventListener("pointerdown", () => {
   if (
     state.unlockedData &&
     SoundEngine.isEnabled() &&
+    !SoundEngine.isMusicPaused() &&
     !SoundEngine.isPlayingMp3() &&
     el.ytMusicPanel &&
     el.ytMusicPanel.classList.contains("is-hidden")
@@ -786,7 +779,6 @@ function renderBubbles(compliments) {
         state.poppedCount = state.openedNoteIndexes.size;
       }
       btn.classList.add("is-popped");
-      state.sceneElapsedMs = 0;
 
       SoundEngine.playPop();
 
@@ -797,9 +789,9 @@ function renderBubbles(compliments) {
       el.complimentReveal.classList.add("pop-update");
 
       if (state.poppedCount >= total) {
-        setMascot("calm", "02 • Semua lima catatan sudah terbuka.");
+        setMascot("calm", "[02] Semua lima catatan sudah terbuka.");
       } else {
-        setMascot("calm", `02 • Catatan ${style.label} terbuka (${state.poppedCount}/${total}).`);
+        setMascot("calm", `[02] Catatan ${style.label} terbuka (${state.poppedCount}/${total}).`);
       }
     });
 
@@ -810,33 +802,16 @@ function renderBubbles(compliments) {
 /* ==========================================================================
    7. SCENE 3: CALM SIGNAL FEEDBACK
    ========================================================================== */
-function spawnParticles(symbols, count = 4) {
-  const safeCount = Math.min(4, count);
-  for (let i = 0; i < safeCount; i += 1) {
-    const span = document.createElement("span");
-    span.className = "floating-particle";
-    span.textContent = symbols[i % symbols.length];
-    span.style.left = `${24 + Math.random() * 52}%`;
-    span.style.setProperty("--dur", `${(1.8 + Math.random() * 0.6).toFixed(2)}s`);
-    span.style.animationDelay = `${(i * 0.12).toFixed(2)}s`;
-
-    el.particleLayer.appendChild(span);
-    span.addEventListener("animationend", () => span.remove());
-  }
-}
-
 el.sendKangenBtn.addEventListener("click", () => {
   state.kangenCount += 1;
-  state.sceneElapsedMs = 0;
-  el.kangenCounter.textContent = `Sinyal terkirim: ${state.kangenCount}x`;
+  el.kangenCounter.textContent = `Sinyal tercatat: ${state.kangenCount}x`;
 
   SoundEngine.playHeart();
-  spawnParticles(["✦", "·", "✧"], 3);
 
   const calmMsgs = [
-    "03 • Sinyal diterima dengan tenang.",
-    "03 • Perhatian tercatat tanpa berlebihan.",
-    "03 • Konsisten sejak 28 November 2026."
+    "[03] Sinyal tercatat dengan tenang.",
+    "[03] Perhatian terjaga tanpa berlebihan.",
+    "[03] Konsisten sejak 28 November 2026."
   ];
   setMascot("calm", calmMsgs[(state.kangenCount - 1) % calmMsgs.length]);
 });
@@ -864,20 +839,19 @@ function renderVouchers(vouchers, waNumber, data) {
     card.addEventListener("click", () => {
       document.querySelectorAll(".voucher-card").forEach((c) => c.classList.remove("is-selected"));
       card.classList.add("is-selected");
-      state.sceneElapsedMs = 0;
       state.selectedVoucher = v;
 
       SoundEngine.playPop();
 
       const messageText =
         v.waText ||
-        `Halo ${data?.senderName || CONFIG.senderName} (+62 853-2308-5893), ini ${data?.recipientName || CONFIG.targetName}. Aku mau klaim ${v.title} (${v.desc}).`;
+        `Halo ${data?.senderName || CONFIG.senderName} (+62 853-2308-5893), ini ${data?.recipientName || CONFIG.targetName} (${data?.recipientWhatsappNumber || CONFIG.targetWhatsapp}). Aku mau klaim ${v.title} (${v.desc}).`;
       el.voucherPreviewText.textContent = `Pratinjau pesan: "${messageText}"`;
       el.voucherWaBtn.href = buildWhatsAppUrl(waNumber, messageText);
       el.voucherClaimBox.classList.remove("is-hidden");
 
-      updateFinaleWaLink(data || state.unlockedData, false);
-      setMascot("calm", `04 • ${v.title} siap dikirim via WhatsApp.`);
+      updateFinaleWaLink(data || state.unlockedData);
+      setMascot("calm", `[04] ${v.title} siap dikirim via WhatsApp.`);
     });
 
     el.vouchersList.appendChild(card);
@@ -885,38 +859,71 @@ function renderVouchers(vouchers, waNumber, data) {
 }
 
 /* ==========================================================================
-   9. SCENE 5: CALM FINALE RESPONSE
+   9. SCENE 5: UNHURRIED STRUCTURED CLOSING RESPONSE
    ========================================================================== */
-el.btnNo.addEventListener("click", () => {
-  state.celebrated = true;
-  SoundEngine.playPop();
+function resetFinaleOptions() {
+  state.selectedFinaleOption = null;
+  state.celebrated = false;
 
-  updateFinaleWaLink(state.unlockedData, true);
-  if (el.finaleBannerText) {
-    el.finaleBannerText.textContent =
-      "Nggak apa-apa, pelan-pelan aja. Kabari Ismail kapan pun waktunya sudah pas.";
+  if (el.finaleOptions) {
+    el.finaleOptions.querySelectorAll(".finale-option-btn").forEach((btn) => {
+      btn.classList.remove("is-selected");
+      btn.setAttribute("aria-checked", "false");
+    });
   }
+  if (el.btnYes) {
+    el.btnYes.disabled = true;
+    el.btnYes.textContent = "Pilih salah satu jawaban di atas";
+  }
+  el.finaleArena.classList.remove("is-hidden");
+  el.finaleCelebrated.classList.add("is-hidden");
+}
 
-  el.finaleArena.classList.add("is-hidden");
-  el.finaleCelebrated.classList.remove("is-hidden");
-  setMascot("calm", "05 • Tidak ada paksaan—kabari kapan pun kamu siap.");
-});
+if (el.finaleOptions) {
+  el.finaleOptions.querySelectorAll(".finale-option-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      el.finaleOptions.querySelectorAll(".finale-option-btn").forEach((b) => {
+        b.classList.remove("is-selected");
+        b.setAttribute("aria-checked", "false");
+      });
+      btn.classList.add("is-selected");
+      btn.setAttribute("aria-checked", "true");
+
+      state.selectedFinaleOption = btn.getAttribute("data-choice") || btn.textContent.trim();
+      SoundEngine.playPop();
+
+      if (el.btnYes) {
+        el.btnYes.disabled = false;
+        el.btnYes.textContent = "Siapkan Pesan WhatsApp";
+      }
+      setMascot("calm", `[05] Pilihan "${state.selectedFinaleOption}" dipilih.`);
+    });
+  });
+}
 
 el.btnYes.addEventListener("click", () => {
+  if (!state.selectedFinaleOption) return;
   state.celebrated = true;
   SoundEngine.playCelebrate();
-  spawnParticles(["✦", "✧"], 3);
 
-  updateFinaleWaLink(state.unlockedData, false);
+  updateFinaleWaLink(state.unlockedData);
   if (el.finaleBannerText) {
-    el.finaleBannerText.textContent =
-      "Terima kasih, Asti Dewi Amanda. Silakan lanjutkan via WhatsApp ke Ismail Qori Pohan.";
+    el.finaleBannerText.textContent = `Pilihan tersimpan: "${state.selectedFinaleOption}". Tekan tombol di bawah jika siap mengirim ke WhatsApp.`;
   }
 
   el.finaleArena.classList.add("is-hidden");
   el.finaleCelebrated.classList.remove("is-hidden");
-  setMascot("calm", "05 • Terima kasih sudah membaca dengan tenang.");
+  setMascot("calm", "[05] Pesan siap dikirim saat kamu menekan tombol WhatsApp.");
 });
+
+if (el.changeChoiceBtn) {
+  el.changeChoiceBtn.addEventListener("click", () => {
+    state.celebrated = false;
+    el.finaleCelebrated.classList.add("is-hidden");
+    el.finaleArena.classList.remove("is-hidden");
+    setMascot("calm", "[05] Silakan ubah atau pilih jawaban dengan tenang.");
+  });
+}
 
 /* ==========================================================================
    BOOT
