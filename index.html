@@ -35,11 +35,12 @@
         <div class="progress-track" id="progressTrack" role="tablist" aria-label="Navigasi Slide">
           <button type="button" class="progress-seg is-current" data-scene="0" aria-label="Opening"><span class="progress-fill"></span></button>
           <button type="button" class="progress-seg" data-scene="1" aria-label="Pemutar Musik"><span class="progress-fill"></span></button>
-          <button type="button" class="progress-seg" data-scene="2" aria-label="Bagian 1"><span class="progress-fill"></span></button>
-          <button type="button" class="progress-seg" data-scene="3" aria-label="Bagian 2"><span class="progress-fill"></span></button>
-          <button type="button" class="progress-seg" data-scene="4" aria-label="Bagian 3"><span class="progress-fill"></span></button>
-          <button type="button" class="progress-seg" data-scene="5" aria-label="Bagian 4"><span class="progress-fill"></span></button>
-          <button type="button" class="progress-seg" data-scene="6" aria-label="Bagian Akhir"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="2" aria-label="Rampok PAP"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="3" aria-label="Bagian 1"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="4" aria-label="Bagian 2"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="5" aria-label="Bagian 3"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="6" aria-label="Bagian 4"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="7" aria-label="Bagian Akhir"><span class="progress-fill"></span></button>
         </div>
 
         <div class="hud-bar">
@@ -47,7 +48,7 @@
             <span class="hud-heart" aria-hidden="true">♥</span>
             <div class="hud-meta">
               <span class="hud-name" id="hudRecipient">Asti Dewi Amanda</span>
-              <span class="hud-sub" id="hudCounter">Opening • 1 / 7</span>
+              <span class="hud-sub" id="hudCounter">Opening • 1 / 8</span>
             </div>
           </div>
 
@@ -164,8 +165,77 @@
           </div>
         </article>
 
-        <!-- SLIDE 2: Tanggal 28 November 2026 (Anak Kecil Menarik dari Bawah) -->
-        <article class="scene scene-kid-pull" id="scene2" data-scene-index="2">
+        <!-- SLIDE 2 (BARU): Rampok PAP Tercantik (Tepat Setelah Slide Pemutar Musik) -->
+        <article class="scene scene-pap" id="scenePap" data-scene-index="2">
+          <div class="scene-tag">Rampok PAP Tercantik</div>
+
+          <div class="pap-robber-wrap">
+            <!-- Ilustrasi Bocah Kecil Gemas Bergaya Mengancam dengan Busur & Panah Cinta -->
+            <div class="cupid-robber" id="cupidRobberSvg" aria-hidden="true">
+              <svg viewBox="0 0 130 110" class="cupid-svg">
+                <!-- Cute Kid Head & Hair -->
+                <circle cx="52" cy="40" r="18" fill="#FFE6D0" stroke="#5A331C" stroke-width="2.4" />
+                <path d="M34 37 C36 20, 68 20, 70 37 C63 29, 41 30, 34 37 Z" fill="#5A331C" />
+                <!-- Playful Mask / Bandit Bandana -->
+                <rect x="35" y="34" width="34" height="10" rx="5" fill="#F48C72" stroke="#5A331C" stroke-width="1.8" />
+                <circle cx="46" cy="39" r="2.2" fill="#FFF3E6" />
+                <circle cx="58" cy="39" r="2.2" fill="#FFF3E6" />
+                <circle cx="46" cy="39" r="1.1" fill="#5A331C" />
+                <circle cx="58" cy="39" r="1.1" fill="#5A331C" />
+                <!-- Grin -->
+                <path d="M46 49 Q52 54 58 49" fill="none" stroke="#5A331C" stroke-width="2" stroke-linecap="round" />
+                <!-- Body -->
+                <rect x="38" y="58" width="28" height="28" rx="9" fill="#E89A68" stroke="#5A331C" stroke-width="2.3" />
+                <line x1="46" y1="86" x2="44" y2="104" stroke="#5A331C" stroke-width="4.5" stroke-linecap="round" />
+                <line x1="58" y1="86" x2="60" y2="104" stroke="#5A331C" stroke-width="4.5" stroke-linecap="round" />
+                <!-- Arms Holding Toy Bow -->
+                <path d="M62 66 L85 55" stroke="#5A331C" stroke-width="4.2" stroke-linecap="round" />
+                <path d="M40 66 L74 56" stroke="#5A331C" stroke-width="4.2" stroke-linecap="round" />
+                <!-- Toy Bow & String -->
+                <path d="M84 28 Q106 55 84 82" fill="none" stroke="#5A331C" stroke-width="3.2" stroke-linecap="round" />
+                <line x1="84" y1="28" x2="73" y2="55" stroke="#6E4229" stroke-width="1.5" />
+                <line x1="73" y1="55" x2="84" y2="82" stroke="#6E4229" stroke-width="1.5" />
+                <!-- Heart-tipped Arrow -->
+                <line x1="72" y1="55" x2="112" y2="55" stroke="#5A331C" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M121 55 C117 50, 112 50, 110 53 C112 52, 114 54, 114 55 C114 56, 112 58, 110 57 C112 60, 117 60, 121 55 Z" fill="#F07167" stroke="#5A331C" stroke-width="1.4" />
+              </svg>
+            </div>
+
+            <div class="warm-card pap-prompt-card">
+              <p class="script-quote pap-quote" id="papPromptText">
+                Berhenti dulu! Sebelum lanjut baca, bocah ini lagi ngerampok satu PAP tercantik kamu hari ini. Nggak boleh kabur, siapin senyum paling manis ya!
+              </p>
+            </div>
+          </div>
+
+          <div class="pap-camera-card">
+            <div class="pap-frame" id="papFrame">
+              <video id="papCameraVideo" class="pap-media is-hidden" autoplay playsinline muted></video>
+              <img id="papCapturedImg" class="pap-media is-hidden" alt="Hasil foto PAP tercantik" />
+              <div id="papCameraPlaceholder" class="pap-placeholder">
+                Kamera depan siap dibuka untuk ambil PAP tercantik
+              </div>
+              <canvas id="papSnapCanvas" class="is-hidden" aria-hidden="true"></canvas>
+            </div>
+
+            <p class="pap-status" id="papStatusText">Menyiapkan kamera depan...</p>
+
+            <div class="pap-actions" id="papCaptureControls">
+              <button type="button" id="openCameraBtn" class="btn-warm btn-pap-secondary">Buka Kamera</button>
+              <button type="button" id="snapPhotoBtn" class="btn-warm">Ambil Foto / Jepret</button>
+              <label for="papFileInput" class="btn-warm btn-pap-secondary btn-pap-file">Pilih Foto / Kamera HP</label>
+              <input type="file" id="papFileInput" accept="image/*" capture="user" class="is-hidden" />
+            </div>
+
+            <div class="pap-actions is-hidden" id="papPreviewControls">
+              <a id="savePapBtn" href="#" download="PAP-Asti-Dewi-Amanda.jpg" class="btn-warm btn-pap-save">Simpan Foto PAP</a>
+              <button type="button" id="retakePapBtn" class="btn-warm btn-pap-secondary">Foto Ulang</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 3: Tanggal 28 November 2026 (Anak Kecil Menarik dari Bawah) -->
+        <article class="scene scene-kid-pull" id="scene2" data-scene-index="3">
           <div class="scene-tag">Bagian Pertama</div>
 
           <div class="kid-stage" id="kidStage">
@@ -203,8 +273,8 @@
           </div>
         </article>
 
-        <!-- SLIDE 3: Nyaman Mengobrol (Ilustrasi Cowok & Cewek Ngobrol di Pojok Kiri Bawah) -->
-        <article class="scene scene-chat" id="scene3" data-scene-index="3">
+        <!-- SLIDE 4: Nyaman Mengobrol (Ilustrasi Cowok & Cewek Ngobrol di Pojok Kiri Bawah) -->
+        <article class="scene scene-chat" id="scene3" data-scene-index="4">
           <div class="scene-tag">Bagian Kedua</div>
 
           <div class="warm-card">
@@ -242,8 +312,8 @@
           </div>
         </article>
 
-        <!-- SLIDE 4: Jagain dengan Tulus (Turun dari Atas Seperti Kertas Dibuka) -->
-        <article class="scene scene-paper" id="scene4" data-scene-index="4">
+        <!-- SLIDE 5: Jagain dengan Tulus (Turun dari Atas Seperti Kertas Dibuka) -->
+        <article class="scene scene-paper" id="scene4" data-scene-index="5">
           <div class="scene-tag">Bagian Ketiga</div>
 
           <div class="paper-unfold-wrap">
@@ -256,8 +326,8 @@
           </div>
         </article>
 
-        <!-- SLIDE 5: Ajakan Screenshot -->
-        <article class="scene scene-screenshot" id="scene5" data-scene-index="5">
+        <!-- SLIDE 6: Ajakan Screenshot -->
+        <article class="scene scene-screenshot" id="scene5" data-scene-index="6">
           <div class="scene-tag">Bagian Keempat</div>
 
           <div class="warm-card screenshot-card">
@@ -271,8 +341,8 @@
           </div>
         </article>
 
-        <!-- SLIDE 6: Akhir — Hati Besar yang Memunculkan Konfeti Saat Diklik -->
-        <article class="scene scene-heart-finale" id="scene6" data-scene-index="6">
+        <!-- SLIDE 7: Akhir — Hati Besar yang Memunculkan Konfeti Saat Diklik -->
+        <article class="scene scene-heart-finale" id="scene6" data-scene-index="7">
           <div class="scene-tag">Penutup</div>
 
           <p class="finale-instruction">Sentuh hati di bawah ini ya</p>
@@ -294,6 +364,14 @@
             Klik hatinya untuk kejutan kecil
           </p>
 
+          <!-- Pengingat Santai Foto PAP (Tanpa Tombol Kontak WA) -->
+          <div class="pap-reminder-box" id="papReminderBox">
+            <img id="finalPapThumb" class="pap-reminder-thumb is-hidden" alt="Thumbnail PAP tercantik" />
+            <p class="pap-reminder-text" id="papReminderText">
+              Peringatan penting: Jangan lupa foto PAP tercantik yang tadi udah diambil wajib dikirim ke WhatsApp Ismail Qori Pohan ya — biar nggak cuma disimpan sendiri!
+            </p>
+          </div>
+
           <button type="button" id="replayBtn" class="btn-warm btn-replay">
             Ulangi dari Opening
           </button>
@@ -304,7 +382,7 @@
       <!-- Bottom Navigation Footer -->
       <footer class="story-footer">
         <button type="button" id="footerPrevBtn" class="footer-nav-btn">‹ Sebelumnya</button>
-        <span class="footer-hint" id="footerHint">1 / 7</span>
+        <span class="footer-hint" id="footerHint">1 / 8</span>
         <button type="button" id="footerNextBtn" class="footer-nav-btn">Berikutnya ›</button>
       </footer>
 

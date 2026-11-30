@@ -12,6 +12,10 @@ const CONFIG = {
     line1: "Untuk Asti Dewi Amanda",
     line2: "Dari Ismail Qori Pohan — pelan-pelan aja bacanya."
   },
+  papPrompt:
+    "Berhenti dulu! Sebelum lanjut baca, bocah ini lagi ngerampok satu PAP tercantik kamu hari ini. Nggak boleh kabur, siapin senyum paling manis ya!",
+  papReminder:
+    "Peringatan penting: Jangan lupa foto PAP tercantik yang tadi udah diambil wajib dikirim ke WhatsApp Ismail Qori Pohan ya — biar nggak cuma disimpan sendiri!",
   parts: [
     "Sejak kita mulai kenal tanggal 28 November 2026, ada satu hal yang gak bisa aku pungkiri",
     "ngobrol sama kamu tuh gampang bikin suasana tenang, dan jujur aja aku ngerasa nyaman banget",
@@ -219,6 +223,7 @@ const SoundEngine = (() => {
 const SCENE_LABELS = [
   "Opening",
   "Pemutar Musik",
+  "Rampok PAP",
   "Bagian 1",
   "Bagian 2",
   "Bagian 3",
@@ -226,11 +231,15 @@ const SCENE_LABELS = [
   "Penutup"
 ];
 
+const PAP_STORAGE_KEY = "asti_pap_photo_v1";
+
 const state = {
   currentScene: 0,
   typewriterTimerId: null,
   openingRedirectTimerId: null,
-  heartClicks: 0
+  heartClicks: 0,
+  papStream: null,
+  papPhotoDataUrl: null
 };
 
 const el = {
@@ -269,7 +278,22 @@ const el = {
   spotifyNextSlideBtn: document.getElementById("spotifyNextSlideBtn"),
   spotifyAudioHint: document.getElementById("spotifyAudioHint"),
 
-  // Scene 2..5
+  // Scene 2 (NEW): Rampok PAP Tercantik
+  papPromptText: document.getElementById("papPromptText"),
+  papCameraVideo: document.getElementById("papCameraVideo"),
+  papCapturedImg: document.getElementById("papCapturedImg"),
+  papCameraPlaceholder: document.getElementById("papCameraPlaceholder"),
+  papSnapCanvas: document.getElementById("papSnapCanvas"),
+  papStatusText: document.getElementById("papStatusText"),
+  papCaptureControls: document.getElementById("papCaptureControls"),
+  openCameraBtn: document.getElementById("openCameraBtn"),
+  snapPhotoBtn: document.getElementById("snapPhotoBtn"),
+  papFileInput: document.getElementById("papFileInput"),
+  papPreviewControls: document.getElementById("papPreviewControls"),
+  savePapBtn: document.getElementById("savePapBtn"),
+  retakePapBtn: document.getElementById("retakePapBtn"),
+
+  // Scene 3..6
   quotePart1: document.getElementById("quotePart1"),
   kidPullCard: document.getElementById("kidPullCard"),
   kidCharacter: document.getElementById("kidCharacter"),
@@ -278,9 +302,11 @@ const el = {
   paperSheet: document.getElementById("paperSheet"),
   quotePart4: document.getElementById("quotePart4"),
 
-  // Scene 6: Big Heart Confetti
+  // Scene 7: Big Heart Confetti + Pengingat PAP
   bigHeartBtn: document.getElementById("bigHeartBtn"),
   finaleReactionText: document.getElementById("finaleReactionText"),
+  finalPapThumb: document.getElementById("finalPapThumb"),
+  papReminderText: document.getElementById("papReminderText"),
   replayBtn: document.getElementById("replayBtn"),
   confettiCanvas: document.getElementById("confettiCanvas"),
 
@@ -294,6 +320,8 @@ const el = {
    ========================================================================== */
 function hydrateContent() {
   if (el.hudRecipient) el.hudRecipient.textContent = CONFIG.targetName;
+  if (el.papPromptText) el.papPromptText.textContent = CONFIG.papPrompt;
+  if (el.papReminderText) el.papReminderText.textContent = CONFIG.papReminder;
   if (el.quotePart1) el.quotePart1.textContent = CONFIG.parts[0];
   if (el.quotePart2) el.quotePart2.textContent = CONFIG.parts[1];
   if (el.quotePart3) el.quotePart3.textContent = CONFIG.parts[2];
@@ -399,16 +427,27 @@ function goToScene(index) {
   if (el.hudCounter) el.hudCounter.textContent = `${label} • ${stepStr}`;
   if (el.footerHint) el.footerHint.textContent = stepStr;
 
+  if (clamped !== 2) {
+    stopCameraStream();
+  }
+
   if (clamped === 0) {
     runOpeningTypewriter();
   } else if (clamped === 1) {
     // Upayakan music.mp3 diputar saat memasuki slide pemutar musik
     SoundEngine.startMusic().finally(syncAudioUI);
   } else if (clamped === 2) {
+    updatePapUI();
+    if (!state.papPhotoDataUrl) {
+      startCameraPreview();
+    }
+  } else if (clamped === 3) {
     replayAnimation(el.kidPullCard);
     replayAnimation(el.kidCharacter);
-  } else if (clamped === 4) {
+  } else if (clamped === 5) {
     replayAnimation(el.paperSheet);
+  } else if (clamped === 7) {
+    updateFinalPapReminder();
   }
 }
 
@@ -546,6 +585,222 @@ function handlePlayPauseToggle() {
 }
 
 /* ==========================================================================
+   CAMERA & PAP CAPTURE ENGINE (Slide 2: Rampok PAP Tercantik)
+   ========================================================================== */
+function setPapStatus(text) {
+  if (el.papStatusText) el.papStatusText.textContent = text;
+}
+
+function savePapPhotoToSession(dataUrl) {
+  state.papPhotoDataUrl = dataUrl;
+  try {
+    if (dataUrl) {
+      sessionStorage.setItem(PAP_STORAGE_KEY, dataUrl);
+    } else {
+      sessionStorage.removeItem(PAP_STORAGE_KEY);
+    }
+  } catch {
+    // Abaikan jika storage penuh/dibatasi di mode privat
+  }
+}
+
+function loadSavedPapPhoto() {
+  try {
+    const saved = sessionStorage.getItem(PAP_STORAGE_KEY);
+    if (saved && saved.startsWith("data:image/")) {
+      state.papPhotoDataUrl = saved;
+    }
+  } catch {
+    // Abaikan error akses sessionStorage
+  }
+}
+
+function updateFinalPapReminder() {
+  if (el.finalPapThumb) {
+    if (state.papPhotoDataUrl) {
+      el.finalPapThumb.src = state.papPhotoDataUrl;
+      el.finalPapThumb.classList.remove("is-hidden");
+    } else {
+      el.finalPapThumb.removeAttribute("src");
+      el.finalPapThumb.classList.add("is-hidden");
+    }
+  }
+}
+
+function updatePapUI() {
+  const hasPhoto = Boolean(state.papPhotoDataUrl);
+  const hasStream = Boolean(state.papStream);
+
+  if (el.papCapturedImg) {
+    if (hasPhoto) {
+      el.papCapturedImg.src = state.papPhotoDataUrl;
+      el.papCapturedImg.classList.remove("is-hidden");
+    } else {
+      el.papCapturedImg.removeAttribute("src");
+      el.papCapturedImg.classList.add("is-hidden");
+    }
+  }
+
+  if (el.papCameraVideo) {
+    el.papCameraVideo.classList.toggle("is-hidden", hasPhoto || !hasStream);
+  }
+
+  if (el.papCameraPlaceholder) {
+    el.papCameraPlaceholder.classList.toggle("is-hidden", hasPhoto || hasStream);
+  }
+
+  if (el.papCaptureControls) {
+    el.papCaptureControls.classList.toggle("is-hidden", hasPhoto);
+  }
+
+  if (el.papPreviewControls) {
+    el.papPreviewControls.classList.toggle("is-hidden", !hasPhoto);
+  }
+
+  if (el.savePapBtn) {
+    el.savePapBtn.href = hasPhoto ? state.papPhotoDataUrl : "#";
+  }
+
+  if (hasPhoto) {
+    setPapStatus("PAP tercantik berhasil diamankan! Simpan fotonya ya ♥");
+  } else if (hasStream) {
+    setPapStatus("Kamera depan aktif — senyum yang manis lalu tekan Ambil Foto!");
+  } else {
+    setPapStatus("Tekan Buka Kamera atau Pilih Foto / Kamera HP");
+  }
+
+  updateFinalPapReminder();
+}
+
+function stopCameraStream() {
+  if (state.papStream) {
+    state.papStream.getTracks().forEach((track) => {
+      try {
+        track.stop();
+      } catch {
+        // Ignore stop errors
+      }
+    });
+    state.papStream = null;
+  }
+  if (el.papCameraVideo) {
+    el.papCameraVideo.srcObject = null;
+  }
+}
+
+async function startCameraPreview() {
+  if (state.papPhotoDataUrl) {
+    updatePapUI();
+    return;
+  }
+  if (state.papStream) {
+    updatePapUI();
+    return;
+  }
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    setPapStatus("Browser ini belum mendukung live kamera — pakai Pilih Foto / Kamera HP ya");
+    updatePapUI();
+    return;
+  }
+
+  setPapStatus("Membuka kamera depan...");
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user" },
+      audio: false
+    });
+    // Jika user sudah pindah slide selama menunggu izin, langsung matikan stream
+    if (state.currentScene !== 2) {
+      stream.getTracks().forEach((t) => t.stop());
+      return;
+    }
+    state.papStream = stream;
+    if (el.papCameraVideo) {
+      el.papCameraVideo.srcObject = stream;
+      el.papCameraVideo.play().catch(() => {});
+    }
+    updatePapUI();
+  } catch {
+    state.papStream = null;
+    updatePapUI();
+    setPapStatus("Klik Buka Kamera untuk izinkan kamera, atau pakai Pilih Foto / Kamera HP");
+  }
+}
+
+function captureFromVideo() {
+  const video = el.papCameraVideo;
+  const canvas = el.papSnapCanvas;
+  if (!video || !canvas || !state.papStream || video.readyState < 2 || !video.videoWidth) {
+    startCameraPreview();
+    return;
+  }
+
+  const maxW = 960;
+  const scale = Math.min(1, maxW / video.videoWidth);
+  const w = Math.round(video.videoWidth * scale);
+  const h = Math.round(video.videoHeight * scale);
+  canvas.width = w;
+  canvas.height = h;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.save();
+  // Mirror horizontal agar hasil jepretan sama seperti preview kamera depan
+  ctx.translate(w, 0);
+  ctx.scale(-1, 1);
+  ctx.drawImage(video, 0, 0, w, h);
+  ctx.restore();
+
+  const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
+  stopCameraStream();
+  savePapPhotoToSession(dataUrl);
+  SoundEngine.playCelebrate();
+  updatePapUI();
+}
+
+function handlePapFileSelected(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = el.papSnapCanvas;
+      if (!canvas) {
+        savePapPhotoToSession(String(reader.result || ""));
+        stopCameraStream();
+        updatePapUI();
+        return;
+      }
+      const maxW = 960;
+      const scale = Math.min(1, maxW / img.width);
+      const w = Math.max(1, Math.round(img.width * scale));
+      const h = Math.max(1, Math.round(img.height * scale));
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.drawImage(img, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
+        stopCameraStream();
+        savePapPhotoToSession(dataUrl);
+        SoundEngine.playCelebrate();
+        updatePapUI();
+      }
+    };
+    img.src = String(reader.result || "");
+  };
+  reader.readAsDataURL(file);
+}
+
+function retakePapPhoto() {
+  savePapPhotoToSession(null);
+  if (el.papFileInput) el.papFileInput.value = "";
+  updatePapUI();
+  startCameraPreview();
+}
+
+/* ==========================================================================
    CONFETTI CANVAS ENGINE (Saat Hati Besar di Slide Akhir Diklik)
    ========================================================================== */
 function launchConfetti() {
@@ -634,6 +889,31 @@ if (el.spotifyNextSlideBtn) {
   });
 }
 
+if (el.openCameraBtn) {
+  el.openCameraBtn.addEventListener("click", () => {
+    startCameraPreview();
+  });
+}
+
+if (el.snapPhotoBtn) {
+  el.snapPhotoBtn.addEventListener("click", () => {
+    captureFromVideo();
+  });
+}
+
+if (el.papFileInput) {
+  el.papFileInput.addEventListener("change", (e) => {
+    const file = e.target && e.target.files ? e.target.files[0] : null;
+    handlePapFileSelected(file);
+  });
+}
+
+if (el.retakePapBtn) {
+  el.retakePapBtn.addEventListener("click", () => {
+    retakePapPhoto();
+  });
+}
+
 if (el.bigHeartBtn) {
   el.bigHeartBtn.addEventListener("click", () => {
     state.heartClicks += 1;
@@ -715,11 +995,20 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+window.addEventListener("pagehide", stopCameraStream);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    stopCameraStream();
+  }
+});
+
 /* ==========================================================================
    BOOT
    ========================================================================== */
 async function bootApp() {
+  loadSavedPapPhoto();
   hydrateContent();
+  updatePapUI();
   goToScene(0);
   syncAudioUI();
 
