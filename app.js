@@ -10,28 +10,33 @@
 
 const CONFIG = {
   // Pengaturan tampilan publik (aman dilihat sebelum vault dibuka)
-  vaultRecipientNickname: "Asti Dewi Amanda", // Tampil di: "Khusus Untuk [Nama Target]"
+  targetName: "Asti Dewi Amanda",
   senderName: "Ismail Qori Pohan",
-  passcodeHint:
-    "Clue: Tanggal pertama kali kita ketemu, belajar bawa traktor, dan malamnya nangis di bioskop karena inget orang tua (DDMMYYYY). Terus di mana tempatnya pas nangis?",
-  verifyQuestion: "Terus di mana tempatnya pas nangis?",
-  verifyHint: "Clue: Nama tempat kita nonton bareng malam itu (1 kata).",
+  senderWhatsapp: "6285323085893",
+  targetWhatsapp: "6285135287748",
   specialDate: "2026-11-28T09:00:00",
-  uptimeLabel: "Waktu berlalu sejak pertama kali ketemu Asti Dewi Amanda (28 November 2026)",
-  musicSrc: "./music.mp3", // Prioritas utama file audio lokal music.mp3 di folder yang sama
+  uptimeLabel: "Durasi sejak pertemuan pertama (28 November 2026)",
+  hint: "Clue: Tanggal pertama ketemu, nyetir traktor, dan malamnya nangis di bioskop karena inget orang tua (DDMMYYYY). Tempat nangisnya di mana?",
   youtubeUrl: "https://youtu.be/pYmnkZPQs3E?si=qPFbu65d49slEyMN",
   youtubeVideoId: "pYmnkZPQs3E",
+  musicSrc: "./music.mp3", // Prioritas utama file audio lokal music.mp3 di folder proyek
 
-  // Durasi auto-play tiap scene (ms). Scene 5 bernilai 0 agar berhenti menunggu jawaban!
-  sceneDurationsMs: [10500, 15000, 11500, 15000, 0],
+  // Properti kompatibilitas UI lock screen
+  vaultRecipientNickname: "Asti Dewi Amanda",
+  passcodeHint: "Clue: Tanggal pertama ketemu, nyetir traktor, dan malamnya nangis di bioskop karena inget orang tua (DDMMYYYY).",
+  verifyQuestion: "Tempat nangisnya di mana?",
+  verifyHint: "Clue: Tanggal pertama ketemu, nyetir traktor, dan malamnya nangis di bioskop karena inget orang tua (DDMMYYYY). Tempat nangisnya di mana?",
 
-  // 5 placeholder warna gelembung untuk Scene 2 (teks pujiannya tersimpan aman di encryptedPayload)
+  // Navigasi tenang: mode manual aktif secara default; jika mode Auto dinyalakan, ritmenya pelan (ms)
+  sceneDurationsMs: [18000, 22000, 18000, 22000, 0],
+
+  // 5 node bernomor untuk Scene 2 (teks pujian tersimpan terenkripsi di encryptedPayload)
   bubbleStyles: [
-    { emoji: "🚜", label: "Tap 1", color: "#FFB5A7" },
-    { emoji: "🎬", label: "Tap 2", color: "#FCD5CE" },
-    { emoji: "🤍", label: "Tap 3", color: "#E2ECE9" },
-    { emoji: "✨", label: "Tap 4", color: "#FFE5B4" },
-    { emoji: "🌸", label: "Tap 5", color: "#F8AD9D" }
+    { emoji: "01", label: "01", color: "#E2A596" },
+    { emoji: "02", label: "02", color: "#D8B4A0" },
+    { emoji: "03", label: "03", color: "#E2A596" },
+    { emoji: "04", label: "04", color: "#D8B4A0" },
+    { emoji: "05", label: "05", color: "#E2A596" }
   ]
 };
 
@@ -39,7 +44,7 @@ const CONFIG = {
 const SECURITY = {
   verifyAnswerHash: "5af31aab28005370748a64c68a0e6cd48fe949b5fe0be80a1015e29ab5bb7e3a",
   encryptedPayload:
-    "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"
+    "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"
 };
 
 /* ==========================================================================
@@ -53,11 +58,6 @@ function hashVerificationAnswer(answer) {
   return CryptoJS.SHA256("vault-verify::" + normalizeAnswer(answer)).toString();
 }
 
-/**
- * Jalankan di Console Browser sebelum deploy ke GitHub Pages:
- *   generateEncryptedData(secretDataObj, "PasscodeRahasia", "JawabanVerifikasi")
- * Atau panggil generateEncryptedData() tanpa argumen untuk melihat contoh template.
- */
 window.generateEncryptedData = function generateEncryptedData(customData, passcode, verifyAnswer) {
   if (typeof CryptoJS === "undefined") {
     console.error("CryptoJS belum termuat. Pastikan koneksi internet aktif saat membuka halaman.");
@@ -65,58 +65,37 @@ window.generateEncryptedData = function generateEncryptedData(customData, passco
   }
 
   const templateData = {
-    recipientName: "Nama Panggilan Dia",
-    senderName: "Nama Kamu",
-    whatsappNumber: "6281234567890",
-    specialDate: "2026-10-15T19:00:00",
-    introNote: "Akhirnya kebuka juga! Makasih ya udah inget detail kecil tentang kita~",
+    recipientName: CONFIG.targetName,
+    senderName: CONFIG.senderName,
+    whatsappNumber: CONFIG.senderWhatsapp,
+    senderWhatsappNumber: CONFIG.senderWhatsapp,
+    recipientWhatsappNumber: CONFIG.targetWhatsapp,
+    specialDate: CONFIG.specialDate,
+    introNote: "Akses berhasil dibuka...",
     compliments: [
-      "Pujian spesifik 1 tentang hal kecil darinya...",
-      "Pujian spesifik 2 tentang senyum atau tawanya...",
-      "Pujian spesifik 3 tentang suaranya / perhatiannya...",
-      "Pujian spesifik 4 tentang kebiasaan lucunya...",
-      "Pujian spesifik 5 yang bikin dia salting..."
+      "Pujian 1...",
+      "Pujian 2...",
+      "Pujian 3...",
+      "Pujian 4...",
+      "Pujian 5..."
     ],
     vouchers: [
       {
-        id: "jajan",
-        icon: "🧋",
-        title: "Voucher Jajan Enak Bebas Pilih",
-        desc: "Boba, kopi, matcha, atau makan favorit — aku yang traktir!",
-        tag: "VALID 1x • NO LIMIT RASA",
-        waText: "Hai! Aku mau klaim Voucher Jajan Enak Bebas Pilih nihh 😋🧋"
-      },
-      {
-        id: "cerita",
-        icon: "🌙",
-        title: "Voucher Ditemenin Cerita Sampai Ngantuk",
-        desc: "Call atau chat nonstop tanpa skip buat dengerin semua ceritamu.",
-        tag: "VALID KAPAN AJA • 24/7",
-        waText: "Aku klaim Voucher Ditemenin Cerita Sampai Ngantuk yaa 🌙✨"
-      },
-      {
-        id: "ngambek",
-        icon: "🧸",
-        title: "Voucher Bebas Ngambek",
-        desc: "Kartu sakti anti-debat: langsung dibujuk & dimanja 100%.",
-        tag: "SUPER RARE • AUTO BUJUK",
-        waText: "Pake kartu sakti Voucher Bebas Ngambek nih 🧸😤"
+        id: "voucher-1",
+        icon: "01",
+        title: "Judul Voucher 1",
+        desc: "Deskripsi Voucher 1",
+        tag: "PASS-01",
+        waText: "Pesan WA klaim voucher 1"
       }
     ],
-    secretLetter: "Tulis surat rahasia personalmu di sini...",
-    finaleQuestion: "Jadi, boleh gak aku jadi orang favoritmu mulai hari ini?",
-    waReplyYesText: "Iyaa, mau banget! ❤️ Mulai hari ini kamu resmi jadi orang favoritku yaa 🥰"
+    secretLetter: "Isi surat rahasia...",
+    finaleQuestion: "Pertanyaan penutup...",
+    waReplyYesText: "Pesan balasan WhatsApp..."
   };
 
   if (!customData || !passcode || !verifyAnswer) {
-    console.log(
-      "%c🔐 Generator Data Terenkripsi — Panduan Cepat",
-      "font-size:14px;font-weight:bold;color:#F28482;"
-    );
-    console.log("Copy perintah di bawah ini, edit isinya, lalu tekan Enter di Console:\n");
-    console.log(
-      `generateEncryptedData(${JSON.stringify(templateData, null, 2)}, "151026", "mie ayam")`
-    );
+    console.log("Gunakan: generateEncryptedData(dataObj, passcode, verifyAnswer)");
     return templateData;
   }
 
@@ -132,17 +111,12 @@ window.generateEncryptedData = function generateEncryptedData(customData, passco
   encryptedPayload: "${encryptedPayload}"
 };`;
 
-  console.log(
-    "%c✅ BERHASIL! Copy blok SECURITY di bawah ini ke file app.js:",
-    "font-size:13px;font-weight:bold;color:#128C7E;"
-  );
   console.log(outputSnippet);
-
   return { verifyAnswerHash, encryptedPayload, snippet: outputSnippet };
 };
 
 /* ==========================================================================
-   WEB AUDIO ENGINE (Cute Sound Effects + Gentle Pastel Music-Box Fallback)
+   WEB AUDIO ENGINE (Prioritas music.mp3 + Gentle Music-Box Fallback)
    ========================================================================== */
 const SoundEngine = (() => {
   let ctx = null;
@@ -154,8 +128,9 @@ const SoundEngine = (() => {
 
   const bgMusicEl = document.getElementById("bgMusic");
   const audioStatusEl = document.getElementById("audioSourceStatus");
+
   if (bgMusicEl) {
-    bgMusicEl.volume = 0.32;
+    bgMusicEl.volume = 0.28;
     const configuredSrc = CONFIG.musicSrc || "./music.mp3";
     if (bgMusicEl.getAttribute("src") !== configuredSrc) {
       bgMusicEl.setAttribute("src", configuredSrc);
@@ -163,7 +138,7 @@ const SoundEngine = (() => {
     bgMusicEl.addEventListener("error", () => {
       localAudioFailed = true;
       usingMp3 = false;
-      updateAudioStatus("🎹 Synth lembut aktif (atau buka YouTube)");
+      updateAudioStatus("AUDIO // Synth lembut aktif (atau buka YouTube)");
       if (enabled && state.unlockedData) {
         startMusicBoxFallback();
       }
@@ -177,12 +152,12 @@ const SoundEngine = (() => {
     if (audioStatusEl) audioStatusEl.textContent = text;
   }
 
-  // Soft music-box chord progression (C - G - Am - F arpeggio)
+  // Soft low-volume music-box progression
   const melodyHz = [
-    523.25, 659.25, 783.99, 1046.5,
-    392.0,  493.88, 587.33, 783.99,
-    440.0,  523.25, 659.25, 880.0,
-    349.23, 440.0,  523.25, 698.46
+    440.0, 523.25, 659.25, 523.25,
+    392.0, 493.88, 587.33, 493.88,
+    349.23, 440.0, 523.25, 440.0,
+    329.63, 392.0, 493.88, 392.0
   ];
 
   function ensureContext() {
@@ -196,7 +171,7 @@ const SoundEngine = (() => {
     return ctx;
   }
 
-  function playTone(freq, duration = 0.14, type = "sine", gainVal = 0.08, delay = 0) {
+  function playTone(freq, duration = 0.14, type = "sine", gainVal = 0.045, delay = 0) {
     if (!enabled) return;
     const audioCtx = ensureContext();
     if (!audioCtx) return;
@@ -208,7 +183,7 @@ const SoundEngine = (() => {
     osc.frequency.setValueAtTime(freq, now);
 
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
     osc.connect(gain);
@@ -223,9 +198,9 @@ const SoundEngine = (() => {
     synthLoopTimer = setInterval(() => {
       if (!enabled || usingMp3) return;
       const hz = melodyHz[noteStep % melodyHz.length];
-      playTone(hz, 0.55, "triangle", 0.035);
+      playTone(hz, 0.7, "sine", 0.022);
       noteStep += 1;
-    }, 480);
+    }, 680);
   }
 
   function stopMusicBoxFallback() {
@@ -242,14 +217,14 @@ const SoundEngine = (() => {
         await bgMusicEl.play();
         usingMp3 = true;
         stopMusicBoxFallback();
-        updateAudioStatus("🎶 Memutar music.mp3");
+        updateAudioStatus("AUDIO // Memutar music.mp3");
         return;
       } catch {
-        // File music.mp3 belum tersedia / gagal diputar -> fallback lembut ke synth & YouTube
+        // Autoplay ditunda browser atau music.mp3 belum siap -> fallback lembut
       }
     }
     usingMp3 = false;
-    updateAudioStatus("🎹 Synth lembut aktif (atau buka YouTube)");
+    updateAudioStatus("AUDIO // Synth lembut aktif (atau buka YouTube)");
     startMusicBoxFallback();
   }
 
@@ -264,37 +239,31 @@ const SoundEngine = (() => {
       startMusic();
     } else {
       pauseMusic();
-      updateAudioStatus("🔇 Suara dimatikan");
+      updateAudioStatus("AUDIO // Suara dimatikan");
     }
     return enabled;
   }
 
   return {
     isEnabled: () => enabled,
-    isUsingMp3: () => usingMp3,
-    hasLocalAudioFailed: () => localAudioFailed,
+    isPlayingMp3: () => usingMp3 && bgMusicEl && !bgMusicEl.paused,
     setEnabled,
     startMusic,
     pauseMusic,
     updateAudioStatus,
     playUnlock() {
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.24, "triangle", 0.09, i * 0.07));
+      [440.0, 523.25, 659.25].forEach((f, i) => playTone(f, 0.25, "sine", 0.04, i * 0.09));
     },
     playPop() {
-      playTone(620, 0.09, "sine", 0.11, 0);
-      playTone(940, 0.11, "sine", 0.08, 0.04);
+      playTone(587.33, 0.1, "sine", 0.035, 0);
     },
     playHeart() {
-      playTone(659.25, 0.14, "triangle", 0.08, 0);
-      playTone(880.0, 0.18, "triangle", 0.08, 0.06);
-    },
-    playBoing() {
-      playTone(340, 0.09, "sine", 0.08, 0);
-      playTone(470, 0.09, "sine", 0.06, 0.05);
+      playTone(523.25, 0.16, "sine", 0.04, 0);
+      playTone(659.25, 0.2, "sine", 0.035, 0.08);
     },
     playCelebrate() {
-      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) =>
-        playTone(f, 0.34, "triangle", 0.1, i * 0.08)
+      [440.0, 523.25, 659.25, 783.99].forEach((f, i) =>
+        playTone(f, 0.3, "sine", 0.04, i * 0.1)
       );
     }
   };
@@ -306,14 +275,14 @@ const SoundEngine = (() => {
 const state = {
   unlockedData: null,
   currentScene: 0,
-  isPlaying: true,
+  isPlaying: false, // Default: mode baca manual yang tenang
   sceneElapsedMs: 0,
   lastTickTs: 0,
   rafId: null,
   uptimeIntervalId: null,
   poppedCount: 0,
+  openedNoteIndexes: new Set(),
   kangenCount: 0,
-  dodgeCount: 0,
   celebrated: false,
   selectedVoucher: null
 };
@@ -338,6 +307,7 @@ const el = {
   scenes: Array.from(document.querySelectorAll(".scene")),
   hudStoryTitle: document.getElementById("hudStoryTitle"),
   hudStatusText: document.getElementById("hudStatusText"),
+  sceneCounter: document.getElementById("sceneCounter"),
   musicModeBtn: document.getElementById("musicModeBtn"),
   playPauseBtn: document.getElementById("playPauseBtn"),
   soundToggleBtn: document.getElementById("soundToggleBtn"),
@@ -392,6 +362,7 @@ const el = {
   btnYes: document.getElementById("btnYes"),
   btnNo: document.getElementById("btnNo"),
   finaleCelebrated: document.getElementById("finaleCelebrated"),
+  finaleBannerText: document.getElementById("finaleBannerText"),
   finaleWaBtn: document.getElementById("finaleWaBtn"),
   finaleWaLabel: document.getElementById("finaleWaLabel")
 };
@@ -400,26 +371,26 @@ const el = {
    1. INITIALIZE VAULT SCREEN
    ========================================================================== */
 function initVaultUI() {
-  el.vaultRecipientBadge.textContent = CONFIG.vaultRecipientNickname;
+  el.vaultRecipientBadge.textContent = CONFIG.targetName || CONFIG.vaultRecipientNickname;
   if (el.vaultSenderBadge) el.vaultSenderBadge.textContent = CONFIG.senderName;
   el.passcodeHint.textContent = CONFIG.passcodeHint;
   el.verifyQuestionText.textContent = CONFIG.verifyQuestion;
-  el.verifyHint.textContent = CONFIG.verifyHint;
-  if (el.uptimeLabel) el.uptimeLabel.textContent = `⏱️ ${CONFIG.uptimeLabel}`;
+  el.verifyHint.textContent = CONFIG.hint || CONFIG.verifyHint;
+  if (el.uptimeLabel) el.uptimeLabel.textContent = CONFIG.uptimeLabel;
   if (el.ytExternalLink) el.ytExternalLink.href = CONFIG.youtubeUrl;
 }
 
 el.togglePasscodeBtn.addEventListener("click", () => {
   const isPass = el.passcodeInput.type === "password";
   el.passcodeInput.type = isPass ? "text" : "password";
-  el.togglePasscodeBtn.textContent = isPass ? "🙈" : "👁️";
+  el.togglePasscodeBtn.textContent = isPass ? "Tutup" : "Lihat";
 });
 
-function triggerVaultError(msg, mascotMsg) {
+function triggerVaultError(msg, statusMsg) {
   el.vaultError.textContent = msg;
-  el.vaultMascotBubble.textContent = mascotMsg;
+  el.vaultMascotBubble.textContent = statusMsg;
   el.vaultCard.classList.remove("shake");
-  void el.vaultCard.offsetWidth; // Reflow to retrigger animation
+  void el.vaultCard.offsetWidth;
   el.vaultCard.classList.add("shake");
 }
 
@@ -428,23 +399,21 @@ el.vaultForm.addEventListener("submit", (e) => {
   el.vaultError.textContent = "";
 
   if (typeof CryptoJS === "undefined") {
-    triggerVaultError("Library CryptoJS gagal dimuat. Cek koneksi internetmu.", "Waduh sinyal ngambek~");
+    triggerVaultError("Library CryptoJS gagal dimuat. Cek koneksi internetmu.", "Koneksi belum tersedia.");
     return;
   }
 
   const passcode = el.passcodeInput.value.trim();
   const answer = el.verifyAnswerInput.value;
 
-  // 1. Cek hash jawaban pertanyaan verifikasi lucu
   if (hashVerificationAnswer(answer) !== SECURITY.verifyAnswerHash) {
     triggerVaultError(
-      "Jawaban verifikasi belum pas nih! Coba inget lagi~",
-      "Eits, masa lupa tempat kita nonton malam itu? 🙈"
+      "Jawaban verifikasi belum sesuai. Coba ingat kembali malam itu.",
+      "Verifikasi belum cocok."
     );
     return;
   }
 
-  // 2. Dekripsi payload AES menggunakan passcode
   try {
     const bytes = CryptoJS.AES.decrypt(SECURITY.encryptedPayload, passcode);
     const decryptedText = bytes.toString(CryptoJS.enc.Utf8);
@@ -457,8 +426,8 @@ el.vaultForm.addEventListener("submit", (e) => {
     openStoryDashboard();
   } catch {
     triggerVaultError(
-      "Passcode salah! Vault tetap terkunci rapat 🔒",
-      "Hayo siapa nih? Passcode-nya belum bener~ 🐾"
+      "Passcode belum sesuai. Arsip tetap terkunci aman.",
+      "Passcode belum tepat."
     );
   }
 });
@@ -471,16 +440,15 @@ function openStoryDashboard() {
   SoundEngine.startMusic();
 
   if (el.ytExternalLink) el.ytExternalLink.href = CONFIG.youtubeUrl;
-  closeYtMusicPanel();
+  closeYtMusicPanel(true);
 
   hydrateScenesWithSecretData(state.unlockedData);
 
   el.vaultScreen.classList.add("is-hidden");
   el.storyScreen.classList.remove("is-hidden");
 
-  state.isPlaying = true;
+  state.isPlaying = false;
   state.celebrated = false;
-  state.dodgeCount = 0;
   state.kangenCount = 0;
   state.selectedVoucher = null;
   el.kangenCounter.textContent = "Sinyal terkirim: 0x";
@@ -500,7 +468,7 @@ function relockVault() {
   el.passcodeInput.value = "";
   el.verifyAnswerInput.value = "";
   el.vaultError.textContent = "";
-  el.vaultMascotBubble.textContent = "Vault dikunci lagi dengan aman! 🔒";
+  el.vaultMascotBubble.textContent = "Arsip kembali dikunci dengan aman.";
 
   el.storyScreen.classList.add("is-hidden");
   el.vaultScreen.classList.remove("is-hidden");
@@ -516,9 +484,8 @@ function openYtMusicPanel() {
   }
   el.ytMusicPanel.classList.remove("is-hidden");
   if (el.musicModeBtn) el.musicModeBtn.classList.add("is-active");
-  // Pause background audio when user opens YouTube embed so audio does not overlap
   SoundEngine.pauseMusic();
-  SoundEngine.updateAudioStatus("▶️ Pemutar YouTube siap diputar");
+  SoundEngine.updateAudioStatus("AUDIO // Pemutar YouTube dibuka");
 }
 
 function closeYtMusicPanel(unloadIframe = false) {
@@ -535,48 +502,49 @@ function buildWhatsAppUrl(waNumber, messageText) {
   return `https://wa.me/${cleanWa}?text=${encodeURIComponent(messageText)}`;
 }
 
-function updateFinaleWaLink(data) {
+function updateFinaleWaLink(data, declined = false) {
   if (!data || !el.finaleWaBtn) return;
-  const senderContactNote = data.recipientWhatsappNumber ? ` (${data.recipientWhatsappNumber})` : "";
+  const senderLabel = data.senderName || CONFIG.senderName;
+  const targetLabel = data.recipientName || CONFIG.targetName;
+  const targetPhone = data.recipientWhatsappNumber || CONFIG.targetWhatsapp;
   const voucherPart = state.selectedVoucher
-    ? `\n\nSekalian aku pilih voucher: ${state.selectedVoucher.title} (${state.selectedVoucher.desc}).`
+    ? `\n\nVoucher yang aku pilih: ${state.selectedVoucher.title} (${state.selectedVoucher.desc}).`
     : "";
-  const baseReply =
-    data.waReplyYesText ||
-    `Halo ${data.senderName || "Ismail Qori Pohan"}, ini ${data.recipientName || "Asti Dewi Amanda"}${senderContactNote}. Aku jawab Mau Banget! ❤️`;
-  el.finaleWaBtn.href = buildWhatsAppUrl(data.whatsappNumber, `${baseReply}${voucherPart}`);
+
+  const message = declined
+    ? `Halo ${senderLabel} (+62 853-2308-5893), ini ${targetLabel} (${targetPhone}). Aku sudah baca pesannya, nanti aku kabari lagi kalau waktunya sudah pas.${voucherPart}`
+    : `${data.waReplyYesText}${voucherPart}`;
+
+  el.finaleWaBtn.href = buildWhatsAppUrl(data.whatsappNumber || CONFIG.senderWhatsapp, message);
 }
 
 function hydrateScenesWithSecretData(data) {
   el.hudStoryTitle.textContent = `Untuk ${data.recipientName}`;
 
   // Scene 1
-  el.scene1Greeting.textContent = `Hai ${data.recipientName}, akhirnya kebuka juga...`;
+  el.scene1Greeting.textContent = `Halo ${data.recipientName}, terima kasih sudah membuka halaman ini.`;
   el.introNoteCard.textContent = data.introNote;
-  if (el.uptimeLabel) el.uptimeLabel.textContent = `⏱️ ${CONFIG.uptimeLabel}`;
+  if (el.uptimeLabel) el.uptimeLabel.textContent = CONFIG.uptimeLabel;
   startLiveUptime(data.specialDate || CONFIG.specialDate);
 
-  // Scene 2: Render 5 floating bubbles
+  // Scene 2: 5 Field Notes
   renderBubbles(data.compliments || []);
 
-  // Scene 4: Render 3 interactive voucher tickets
-  renderVouchers(data.vouchers || [], data.whatsappNumber, data);
+  // Scene 4: 3 Private Passes
+  renderVouchers(data.vouchers || [], data.whatsappNumber || CONFIG.senderWhatsapp, data);
 
-  // Scene 5: Secret letter & finale
+  // Scene 5: Secret letter & calm finale
   el.secretLetterText.textContent = data.secretLetter;
   el.finaleQuestionText.textContent = data.finaleQuestion;
-  el.finaleWaLabel.textContent = `Kirim Jawaban ke WhatsApp ${data.senderName || "Aku"}`;
+  el.finaleWaLabel.textContent = `Kirim Pesan ke WhatsApp ${data.senderName || CONFIG.senderName}`;
 
-  updateFinaleWaLink(data);
+  updateFinaleWaLink(data, false);
 
-  // Reset Scene 5 runaway arena state
   el.finaleArena.classList.remove("is-hidden");
   el.finaleCelebrated.classList.add("is-hidden");
-  el.btnYes.style.setProperty("--yes-scale", "1");
-  el.btnNo.style.left = "";
-  el.btnNo.style.right = "16px";
-  el.btnNo.style.top = "50%";
-  el.btnNo.style.transform = "translateY(-50%)";
+  if (el.finaleBannerText) {
+    el.finaleBannerText.textContent = "Terima kasih sudah membaca sampai akhir.";
+  }
 }
 
 function sanitizeWaNumber(num) {
@@ -586,20 +554,17 @@ function sanitizeWaNumber(num) {
 }
 
 /* ==========================================================================
-   3. MASCOT REACTION CONTROLLER
+   3. CALM STATUS CONTROLLER
    ========================================================================== */
 function setMascot(mood, message) {
-  el.mochiMascot.setAttribute("data-mood", mood);
-  if (message) {
+  if (el.mochiMascot) el.mochiMascot.setAttribute("data-mood", mood);
+  if (message && el.mascotBubble) {
     el.mascotBubble.textContent = message;
-    el.mascotBubble.style.animation = "none";
-    void el.mascotBubble.offsetWidth;
-    el.mascotBubble.style.animation = "popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1)";
   }
 }
 
 /* ==========================================================================
-   4. STORY TIMELINE ENGINE (Auto-Play, Progress Bar, Tap & Pause)
+   4. CALM STORY NAVIGATION ENGINE (Manual-First, Optional Auto Mode)
    ========================================================================== */
 function goToScene(index) {
   const total = el.scenes.length;
@@ -611,68 +576,64 @@ function goToScene(index) {
     sc.classList.toggle("is-active", idx === clamped);
   });
 
-  // Update progress segments
   el.progressSegs.forEach((seg, idx) => {
     const fill = seg.querySelector(".progress-fill");
     seg.classList.toggle("is-done", idx < clamped);
-    if (idx >= clamped) {
-      fill.style.width = "0%";
+    seg.classList.toggle("is-current", idx === clamped);
+    if (fill) {
+      fill.style.width = idx <= clamped ? "100%" : "0%";
     }
   });
 
-  // Update footer buttons
   el.footerPrevBtn.disabled = clamped === 0;
   el.footerNextBtn.disabled = clamped === total - 1;
 
-  // Trigger scene-specific animations & mascot reactions
   onEnterScene(clamped);
   updateHudStatus();
 }
 
 function onEnterScene(idx) {
-  const name = state.unlockedData?.recipientName || "Kamu";
   switch (idx) {
     case 0:
-      setMascot("wave", `Hai ${name}~ Akhirnya bisa cerita ke kamu! 👋`);
+      setMascot("calm", "01 • Meninjau waktu sejak 28 November 2026.");
       break;
     case 1:
-      setMascot("happy", "Coba pecahin semua gelembungnya yaa 🫧");
+      setMascot("calm", "02 • Ketuk nomor 01–05 untuk membaca setiap catatan.");
       break;
     case 2:
-      setMascot("blush", "Eh kok detak jantungku ngebut gini... 💓");
-      // Animate meter bars from 0 after short frame
+      setMascot("calm", "03 • Indikator perhatian yang tenang dan konsisten.");
       el.meterKangen.style.width = "0%";
       el.meterSanity.style.width = "0%";
       setTimeout(() => {
         el.meterKangen.style.width = "99.9%";
-        el.meterSanity.style.width = "18%";
-      }, 140);
+        el.meterSanity.style.width = "88%";
+      }, 120);
       break;
     case 3:
-      setMascot("hearts", "Pilih voucher manja favorit kamu, gratis! 🎟️");
+      setMascot("calm", "04 • Pilih satu voucher kapan pun kamu mau.");
       break;
     case 4:
-      if (state.celebrated) {
-        setMascot("celebrate", "YEAY! Makasih udah bikin hariku sempurna! 🥰🎉");
-      } else {
-        setMascot("shy", "Deg-degan nih... jawab jujur yaa 🥺👉👈");
-      }
+      setMascot(
+        "calm",
+        state.celebrated
+          ? "05 • Terima kasih sudah meluangkan waktu membaca."
+          : "05 • Tidak perlu terburu-buru, jawab dengan tenang."
+      );
       break;
   }
 }
 
 function updateHudStatus() {
   const idx = state.currentScene;
+  const stepStr = `${String(idx + 1).padStart(2, "0")}/05`;
   const duration = CONFIG.sceneDurationsMs[idx];
-  const label = duration === 0 ? "Menunggu Jawaban" : state.isPlaying ? "Playing" : "Paused";
-  el.hudStatusText.textContent = `${label} • ${idx + 1}/5`;
-  el.playPauseBtn.textContent = state.isPlaying ? "⏸️" : "▶️";
-  el.footerHint.textContent =
-    duration === 0
-      ? "Pilih jawabanmu di atas yaa~"
-      : state.isPlaying
-      ? "Ketuk tepi atau tahan untuk jeda"
-      : "Cerita dijeda • Tekan ▶️ untuk lanjut";
+  const modeLabel = state.isPlaying && duration > 0 ? "Auto Pelan" : "Mode Tenang";
+
+  if (el.sceneCounter) el.sceneCounter.textContent = stepStr;
+  el.hudStatusText.textContent = `${modeLabel} • ${stepStr}`;
+  el.playPauseBtn.textContent = state.isPlaying ? "Auto" : "Manual";
+  el.playPauseBtn.classList.toggle("is-active", state.isPlaying);
+  el.footerHint.textContent = `Navigasi santai • ${String(idx + 1).padStart(2, "0")} / 05`;
 }
 
 function startStoryLoop() {
@@ -691,12 +652,10 @@ function startStoryLoop() {
       const ratio = Math.min(1, state.sceneElapsedMs / duration);
       if (activeFill) activeFill.style.width = `${(ratio * 100).toFixed(2)}%`;
 
-      if (state.sceneElapsedMs >= duration) {
-        if (state.currentScene < el.scenes.length - 1) {
-          goToScene(state.currentScene + 1);
-        }
+      if (state.sceneElapsedMs >= duration && state.currentScene < el.scenes.length - 1) {
+        goToScene(state.currentScene + 1);
       }
-    } else if (duration === 0 && activeFill) {
+    } else if (activeFill) {
       activeFill.style.width = "100%";
     }
 
@@ -715,6 +674,7 @@ function stopStoryLoop() {
 
 function togglePlayPause(forceState) {
   state.isPlaying = typeof forceState === "boolean" ? forceState : !state.isPlaying;
+  state.sceneElapsedMs = 0;
   updateHudStatus();
 }
 
@@ -747,6 +707,7 @@ if (el.retryLocalAudioBtn) {
     }
   });
 }
+
 el.playPauseBtn.addEventListener("click", () => togglePlayPause());
 el.soundToggleBtn.addEventListener("click", () => {
   const next = SoundEngine.setEnabled(!SoundEngine.isEnabled());
@@ -760,33 +721,18 @@ el.progressSegs.forEach((seg, idx) => {
 el.footerPrevBtn.addEventListener("click", () => goToScene(state.currentScene - 1));
 el.footerNextBtn.addEventListener("click", () => goToScene(state.currentScene + 1));
 
-// Side tap zones + hold-to-pause behavior
-function attachTapZone(zoneEl, direction) {
-  let holdTimer = null;
-  let wasHold = false;
-
-  zoneEl.addEventListener("pointerdown", () => {
-    wasHold = false;
-    holdTimer = setTimeout(() => {
-      wasHold = true;
-      if (state.isPlaying) togglePlayPause(false);
-    }, 220);
-  });
-
-  zoneEl.addEventListener("pointerup", () => {
-    clearTimeout(holdTimer);
-    if (wasHold) {
-      togglePlayPause(true);
-    } else {
-      goToScene(state.currentScene + direction);
-    }
-  });
-
-  zoneEl.addEventListener("pointercancel", () => clearTimeout(holdTimer));
-}
-
-attachTapZone(el.tapPrev, -1);
-attachTapZone(el.tapNext, 1);
+// Pastikan music.mp3 mulai saat interaksi pertama jika autoplay tertahan
+document.addEventListener("pointerdown", () => {
+  if (
+    state.unlockedData &&
+    SoundEngine.isEnabled() &&
+    !SoundEngine.isPlayingMp3() &&
+    el.ytMusicPanel &&
+    el.ytMusicPanel.classList.contains("is-hidden")
+  ) {
+    SoundEngine.startMusic();
+  }
+});
 
 /* ==========================================================================
    5. SCENE 1: LIVE UPTIME COUNTER
@@ -816,13 +762,14 @@ function startLiveUptime(dateIsoString) {
 }
 
 /* ==========================================================================
-   6. SCENE 2: POPPABLE COMPLIMENT BUBBLES
+   6. SCENE 2: 5 FIELD NOTES (Calm Selectable Compliment Nodes)
    ========================================================================== */
 function renderBubbles(compliments) {
   state.poppedCount = 0;
+  state.openedNoteIndexes = new Set();
   const total = Math.min(5, compliments.length);
   el.bubbleProgress.textContent = `0 / ${total}`;
-  el.complimentText.textContent = "Pilih salah satu gelembung di atas ya~";
+  el.complimentText.textContent = "Pilih salah satu catatan di atas.";
   el.bubblesArena.innerHTML = "";
 
   compliments.slice(0, 5).forEach((text, i) => {
@@ -830,19 +777,18 @@ function renderBubbles(compliments) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "love-bubble";
-    btn.style.setProperty("--bubble-color", style.color);
-    btn.style.setProperty("--delay", `${(i * 0.4).toFixed(1)}s`);
     btn.innerHTML = `${style.emoji}<span>${style.label}</span>`;
-    btn.setAttribute("aria-label", `Pecahkan gelembung ${i + 1}`);
+    btn.setAttribute("aria-label", `Baca catatan ${i + 1}`);
 
     btn.addEventListener("click", () => {
-      if (btn.classList.contains("is-popped")) return;
+      if (!state.openedNoteIndexes.has(i)) {
+        state.openedNoteIndexes.add(i);
+        state.poppedCount = state.openedNoteIndexes.size;
+      }
       btn.classList.add("is-popped");
-      state.poppedCount += 1;
-      state.sceneElapsedMs = Math.max(0, state.sceneElapsedMs - 2200); // Beri waktu ekstra baca pujian
+      state.sceneElapsedMs = 0;
 
       SoundEngine.playPop();
-      spawnParticles(["✨", "🫧", "💗", style.emoji], 6);
 
       el.bubbleProgress.textContent = `${state.poppedCount} / ${total}`;
       el.complimentText.textContent = `"${text}"`;
@@ -851,9 +797,9 @@ function renderBubbles(compliments) {
       el.complimentReveal.classList.add("pop-update");
 
       if (state.poppedCount >= total) {
-        setMascot("hearts", "Semua udah dipecahin! Jangan senyum-senyum sendiri yaa~ 🥰");
+        setMascot("calm", "02 • Semua lima catatan sudah terbuka.");
       } else {
-        setMascot("happy", `Tuh kan manis banget! Masih ada ${total - state.poppedCount} lagi~ ✨`);
+        setMascot("calm", `02 • Catatan ${style.label} terbuka (${state.poppedCount}/${total}).`);
       }
     });
 
@@ -862,18 +808,17 @@ function renderBubbles(compliments) {
 }
 
 /* ==========================================================================
-   7. SCENE 3: HEART RAIN & SALTING REACTION
+   7. SCENE 3: CALM SIGNAL FEEDBACK
    ========================================================================== */
-function spawnParticles(emojis, count = 14) {
-  for (let i = 0; i < count; i += 1) {
+function spawnParticles(symbols, count = 4) {
+  const safeCount = Math.min(4, count);
+  for (let i = 0; i < safeCount; i += 1) {
     const span = document.createElement("span");
     span.className = "floating-particle";
-    span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-    span.style.left = `${8 + Math.random() * 84}%`;
-    span.style.setProperty("--dur", `${(1.8 + Math.random() * 1.4).toFixed(2)}s`);
-    span.style.setProperty("--drift", `${((Math.random() - 0.5) * 80).toFixed(0)}px`);
-    span.style.setProperty("--spin", `${((Math.random() - 0.5) * 60).toFixed(0)}deg`);
-    span.style.animationDelay = `${(Math.random() * 0.25).toFixed(2)}s`;
+    span.textContent = symbols[i % symbols.length];
+    span.style.left = `${24 + Math.random() * 52}%`;
+    span.style.setProperty("--dur", `${(1.8 + Math.random() * 0.6).toFixed(2)}s`);
+    span.style.animationDelay = `${(i * 0.12).toFixed(2)}s`;
 
     el.particleLayer.appendChild(span);
     span.addEventListener("animationend", () => span.remove());
@@ -882,22 +827,22 @@ function spawnParticles(emojis, count = 14) {
 
 el.sendKangenBtn.addEventListener("click", () => {
   state.kangenCount += 1;
-  state.sceneElapsedMs = Math.max(0, state.sceneElapsedMs - 1500);
+  state.sceneElapsedMs = 0;
   el.kangenCounter.textContent = `Sinyal terkirim: ${state.kangenCount}x`;
 
   SoundEngine.playHeart();
-  spawnParticles(["❤️", "💖", "✨", "⭐", "💘", "🌸"], 18);
+  spawnParticles(["✦", "·", "✧"], 3);
 
-  const blushMsgs = [
-    "Aaaa diterima!! Pipiku langsung merah nih >///<",
-    "Sinyal kangen masuk 1000%! Salting parah!! 💓",
-    "Udah kangen balik dari tadi tauuu~ 🙈✨"
+  const calmMsgs = [
+    "03 • Sinyal diterima dengan tenang.",
+    "03 • Perhatian tercatat tanpa berlebihan.",
+    "03 • Konsisten sejak 28 November 2026."
   ];
-  setMascot("blush", blushMsgs[(state.kangenCount - 1) % blushMsgs.length]);
+  setMascot("calm", calmMsgs[(state.kangenCount - 1) % calmMsgs.length]);
 });
 
 /* ==========================================================================
-   8. SCENE 4: INTERACTIVE VOUCHER TICKETS
+   8. SCENE 4: PRIVATE PASSES / VOUCHERS
    ========================================================================== */
 function renderVouchers(vouchers, waNumber, data) {
   el.vouchersList.innerHTML = "";
@@ -907,9 +852,8 @@ function renderVouchers(vouchers, waNumber, data) {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "voucher-card";
-    card.style.setProperty("--delay", `${(idx * 0.5).toFixed(1)}s`);
     card.innerHTML = `
-      <div class="voucher-icon">${v.icon}</div>
+      <div class="voucher-icon">${v.icon || String(idx + 1).padStart(2, "0")}</div>
       <div class="voucher-info">
         <div class="voucher-title">${v.title}</div>
         <div class="voucher-desc">${v.desc}</div>
@@ -920,21 +864,20 @@ function renderVouchers(vouchers, waNumber, data) {
     card.addEventListener("click", () => {
       document.querySelectorAll(".voucher-card").forEach((c) => c.classList.remove("is-selected"));
       card.classList.add("is-selected");
-      state.sceneElapsedMs = 0; // Pause-like buffer agar sempat klik WhatsApp
+      state.sceneElapsedMs = 0;
       state.selectedVoucher = v;
 
       SoundEngine.playPop();
-      spawnParticles([v.icon, "✨", "🎟️"], 8);
 
       const messageText =
         v.waText ||
-        `Halo ${data?.senderName || "Ismail Qori Pohan"}, ini ${data?.recipientName || "Asti Dewi Amanda"}. Aku mau klaim ${v.title} (${v.desc})!`;
-      el.voucherPreviewText.textContent = `Pesan siap kirim: "${messageText}"`;
+        `Halo ${data?.senderName || CONFIG.senderName} (+62 853-2308-5893), ini ${data?.recipientName || CONFIG.targetName}. Aku mau klaim ${v.title} (${v.desc}).`;
+      el.voucherPreviewText.textContent = `Pratinjau pesan: "${messageText}"`;
       el.voucherWaBtn.href = buildWhatsAppUrl(waNumber, messageText);
       el.voucherClaimBox.classList.remove("is-hidden");
 
-      updateFinaleWaLink(data || state.unlockedData);
-      setMascot("happy", `Yeay! ${v.title} siap diklaim~ 🥳`);
+      updateFinaleWaLink(data || state.unlockedData, false);
+      setMascot("calm", `04 • ${v.title} siap dikirim via WhatsApp.`);
     });
 
     el.vouchersList.appendChild(card);
@@ -942,126 +885,40 @@ function renderVouchers(vouchers, waNumber, data) {
 }
 
 /* ==========================================================================
-   9. SCENE 5: RUNAWAY BUTTON & CONFETTI CELEBRATION
+   9. SCENE 5: CALM FINALE RESPONSE
    ========================================================================== */
-const runawayQuotes = [
-  "Eits, tombolnya licin! 😜",
-  "Gak bisa diklik, udah disetting takdir! ✨",
-  "Udah klik yang kiri ajaa~ ❤️",
-  "Wleee gak kena! Jempolmu kepeleset tuh~",
-  "Tombol ini lagi cuti, pilih yang 'Mau Banget' aja 🥰"
-];
+el.btnNo.addEventListener("click", () => {
+  state.celebrated = true;
+  SoundEngine.playPop();
 
-function dodgeRunawayButton(e) {
-  if (state.celebrated) return;
-  if (e && e.type === "touchstart") e.preventDefault();
-
-  state.dodgeCount += 1;
-  SoundEngine.playBoing();
-
-  const arenaRect = el.finaleArena.getBoundingClientRect();
-  const btnRect = el.btnNo.getBoundingClientRect();
-  const pad = 10;
-
-  const maxLeft = Math.max(pad, arenaRect.width - btnRect.width - pad);
-  const maxTop = Math.max(pad, arenaRect.height - btnRect.height - pad);
-
-  // Cari posisi baru yang cukup jauh dari posisi sebelumnya
-  const currentLeft = el.btnNo.offsetLeft;
-  const currentTop = el.btnNo.offsetTop;
-  let nextLeft = pad + Math.random() * (maxLeft - pad);
-  let nextTop = pad + Math.random() * (maxTop - pad);
-
-  if (Math.abs(nextLeft - currentLeft) < 48) {
-    nextLeft = currentLeft > maxLeft / 2 ? pad + 8 : maxLeft - 8;
-  }
-  if (Math.abs(nextTop - currentTop) < 28) {
-    nextTop = currentTop > maxTop / 2 ? pad + 6 : maxTop - 6;
+  updateFinaleWaLink(state.unlockedData, true);
+  if (el.finaleBannerText) {
+    el.finaleBannerText.textContent =
+      "Nggak apa-apa, pelan-pelan aja. Kabari Ismail kapan pun waktunya sudah pas.";
   }
 
-  el.btnNo.style.right = "auto";
-  el.btnNo.style.transform = "none";
-  el.btnNo.style.left = `${Math.round(nextLeft)}px`;
-  el.btnNo.style.top = `${Math.round(nextTop)}px`;
-
-  // Tombol "Mau Banget" membesar pelan tiap kali tombol "Gak Dulu" kabur
-  const nextScale = Math.min(1.24, 1 + state.dodgeCount * 0.05);
-  el.btnYes.style.setProperty("--yes-scale", nextScale.toFixed(2));
-
-  const quote = runawayQuotes[(state.dodgeCount - 1) % runawayQuotes.length];
-  setMascot("oops", quote);
-}
-
-el.btnNo.addEventListener("pointerenter", dodgeRunawayButton);
-el.btnNo.addEventListener("touchstart", dodgeRunawayButton, { passive: false });
-el.btnNo.addEventListener("click", dodgeRunawayButton);
+  el.finaleArena.classList.add("is-hidden");
+  el.finaleCelebrated.classList.remove("is-hidden");
+  setMascot("calm", "05 • Tidak ada paksaan—kabari kapan pun kamu siap.");
+});
 
 el.btnYes.addEventListener("click", () => {
   state.celebrated = true;
   SoundEngine.playCelebrate();
-  launchConfetti();
-  spawnParticles(["❤️", "🎉", "🌸", "✨", "💖"], 24);
+  spawnParticles(["✦", "✧"], 3);
+
+  updateFinaleWaLink(state.unlockedData, false);
+  if (el.finaleBannerText) {
+    el.finaleBannerText.textContent =
+      "Terima kasih, Asti Dewi Amanda. Silakan lanjutkan via WhatsApp ke Ismail Qori Pohan.";
+  }
 
   el.finaleArena.classList.add("is-hidden");
   el.finaleCelebrated.classList.remove("is-hidden");
-
-  setMascot("celebrate", "YEAY!! Resmi salting brutal se-galaksi!! 🥰🎉");
+  setMascot("calm", "05 • Terima kasih sudah membaca dengan tenang.");
 });
-
-/* ==========================================================================
-   CONFETTI CANVAS ENGINE
-   ========================================================================== */
-function launchConfetti() {
-  const canvas = el.confettiCanvas;
-  const ctx = canvas.getContext("2d");
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-  const colors = ["#FFB5A7", "#F28482", "#E2ECE9", "#FFD166", "#FF8FAB", "#A8DADC"];
-  const pieces = Array.from({ length: 130 }, () => ({
-    x: Math.random() * canvas.width,
-    y: -20 - Math.random() * canvas.height * 0.4,
-    w: 7 + Math.random() * 7,
-    h: 5 + Math.random() * 9,
-    vx: (Math.random() - 0.5) * 5,
-    vy: 3 + Math.random() * 5,
-    rot: Math.random() * Math.PI * 2,
-    vRot: (Math.random() - 0.5) * 0.22,
-    color: colors[Math.floor(Math.random() * colors.length)]
-  }));
-
-  let frames = 0;
-  function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    pieces.forEach((p) => {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.08;
-      p.rot += p.vRot;
-
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.fillStyle = p.color;
-      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-      ctx.restore();
-    });
-
-    frames += 1;
-    if (frames < 210) {
-      requestAnimationFrame(draw);
-    } else {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
-  }
-  requestAnimationFrame(draw);
-}
 
 /* ==========================================================================
    BOOT
    ========================================================================== */
 initVaultUI();
-console.info(
-  "%c💌 Vault Ready! Jalankan generateEncryptedData() di console ini untuk mengenkripsi data milikmu sendiri.",
-  "color:#F28482;font-weight:bold;font-size:12px;"
-);

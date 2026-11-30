@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#FFB5A7" />
-  <title>Top Secret Vault — Untuk Asti Dewi Amanda</title>
+  <meta name="theme-color" content="#0D1117" />
+  <title>Private Log — Untuk Asti Dewi Amanda</title>
 
-  <!-- Google Fonts: Fredoka, Quicksand & Plus Jakarta Sans -->
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- CryptoJS (AES-256 & SHA-256) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -17,97 +17,75 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Ambient Pastel Backdrop (for desktop & wide screens) -->
+  <!-- Subtle Dark Engineering Coordinate Backdrop -->
   <div class="ambient-bg" aria-hidden="true">
-    <span class="orb orb-1"></span>
-    <span class="orb orb-2"></span>
-    <span class="orb orb-3"></span>
-    <span class="ambient-dot dot-1">✦</span>
-    <span class="ambient-dot dot-2">♡</span>
-    <span class="ambient-dot dot-3">✧</span>
-    <span class="ambient-dot dot-4">♡</span>
+    <div class="ambient-grid"></div>
+    <span class="ambient-glow"></span>
   </div>
 
-  <!-- Background Audio (drop your own music.mp3 in the repo, or Web Audio synth plays automatically) -->
+  <!-- Background Audio (music.mp3 prioritas utama, dengan synth lembut fallback) -->
   <audio id="bgMusic" loop preload="auto" src="./music.mp3"></audio>
 
-  <!-- Full-screen Confetti Canvas -->
+  <!-- Subtle Canvas Layer (kept minimal & calm) -->
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
-  <!-- Main Vertical Story Container (9:16 mobile-first card) -->
+  <!-- Main Vertical Story Container -->
   <main class="story-shell" id="storyShell">
 
     <!-- ==================== 1. PRIVATE VAULT LOCK SCREEN ==================== -->
-    <section class="vault-screen" id="vaultScreen" aria-label="Top Secret Vault">
-      <div class="vault-sparkles" aria-hidden="true">
-        <span>✨</span><span>🔐</span><span>🌸</span>
+    <section class="vault-screen" id="vaultScreen" aria-label="Private Vault">
+      <div class="vault-telemetry-bar" aria-hidden="true">
+        <span>SYS // AES-256-CBC</span>
+        <span>28.11.2026</span>
       </div>
 
-      <!-- Peeking Cute Mascot -->
+      <!-- Minimalist Emblem & Status -->
       <div class="vault-mascot-wrap">
-        <div class="mascot-bubble show" id="vaultMascotBubble">
-          Psst! Cuma orang spesial yang tau kuncinya~ 🤫
-        </div>
-        <svg class="mochi-svg mascot-float" id="vaultMascot" viewBox="0 0 180 155" aria-hidden="true">
-          <!-- Left & Right Ears -->
-          <path d="M40 62 C30 22, 62 18, 72 46 Z" fill="#FFFDF9" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round" />
-          <path d="M46 56 C41 34, 58 31, 64 47 Z" fill="#FFB5A7" />
-          <path d="M140 62 C150 22, 118 18, 108 46 Z" fill="#FFFDF9" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round" />
-          <path d="M134 56 C139 34, 122 31, 116 47 Z" fill="#FFB5A7" />
-          <!-- Head/Body -->
-          <ellipse cx="90" cy="94" rx="58" ry="48" fill="#FFFDF9" stroke="#2B2D42" stroke-width="4" />
-          <!-- Cheeks -->
-          <ellipse cx="55" cy="100" rx="10" ry="6" fill="#FFB5A7" opacity="0.85" />
-          <ellipse cx="125" cy="100" rx="10" ry="6" fill="#FFB5A7" opacity="0.85" />
-          <!-- Blinking Eyes -->
-          <g class="eye-blink">
-            <circle cx="67" cy="86" r="5.5" fill="#2B2D42" />
-            <circle cx="65" cy="84" r="2" fill="#FFFDF9" />
-            <circle cx="113" cy="86" r="5.5" fill="#2B2D42" />
-            <circle cx="111" cy="84" r="2" fill="#FFFDF9" />
-          </g>
-          <!-- Mouth -->
-          <path d="M81 97 Q85.5 103 90 97 Q94.5 103 99 97" fill="none" stroke="#2B2D42" stroke-width="3.2" stroke-linecap="round" />
-          <!-- Little Lock Badge on Chest -->
-          <rect x="78" y="114" width="24" height="19" rx="6" fill="#FFB5A7" stroke="#2B2D42" stroke-width="3" />
-          <path d="M84 114 V108 A6 6 0 0 1 96 108 V114" fill="none" stroke="#2B2D42" stroke-width="3" stroke-linecap="round" />
-          <circle cx="90" cy="123" r="2.2" fill="#2B2D42" />
-          <!-- Paws -->
-          <ellipse cx="48" cy="125" rx="12" ry="9" fill="#FFFDF9" stroke="#2B2D42" stroke-width="3.5" />
-          <ellipse cx="132" cy="125" rx="12" ry="9" fill="#FFFDF9" stroke="#2B2D42" stroke-width="3.5" />
+        <svg class="mochi-svg vault-emblem" id="vaultMascot" viewBox="0 0 120 72" aria-hidden="true">
+          <circle cx="60" cy="36" r="24" fill="none" stroke="rgba(226, 165, 150, 0.35)" stroke-width="1.2" stroke-dasharray="3 4" />
+          <circle cx="60" cy="36" r="17" fill="rgba(226, 165, 150, 0.06)" stroke="#E2A596" stroke-width="1.2" />
+          <path d="M60 44 C54 39.5, 50 35, 53.5 31.5 C56 29, 58.8 31, 60 33 C61.2 31, 64 29, 66.5 31.5 C70 35, 66 39.5, 60 44 Z" fill="none" stroke="#E2A596" stroke-width="1.5" stroke-linejoin="round" />
+          <line x1="16" y1="36" x2="32" y2="36" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+          <line x1="88" y1="36" x2="104" y2="36" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
         </svg>
+        <div class="mascot-bubble show" id="vaultMascotBubble">
+          Akses privat terenkripsi untuk Asti Dewi Amanda.
+        </div>
       </div>
 
       <div class="vault-card">
-        <div class="vault-pill">🔒 TOP SECRET VAULT</div>
+        <div class="vault-pill">PRIVATE ARCHIVE // ENCRYPTED</div>
         <h1 class="vault-title">Khusus Untuk <span id="vaultRecipientBadge" class="highlight-text">Asti Dewi Amanda</span></h1>
-        <p class="vault-subtitle">Terkunci aman dengan enkripsi AES. Dari <strong id="vaultSenderBadge">Ismail Qori Pohan</strong> — isi kode &amp; verifikasi dulu ya!</p>
+        <p class="vault-subtitle">
+          Catatan privat dari <strong id="vaultSenderBadge">Ismail Qori Pohan</strong>.
+          Masukkan kunci tanggal &amp; verifikasi singkat untuk membuka isi halaman.
+        </p>
 
         <form id="vaultForm" class="vault-form" autocomplete="off">
           <div class="field-group">
-            <label for="passcodeInput" class="field-label">1. Passcode Rahasia</label>
+            <label for="passcodeInput" class="field-label">01. Passcode Rahasia</label>
             <div class="input-wrap">
               <input
                 type="password"
                 id="passcodeInput"
                 class="vault-input"
-                placeholder="Masukkan passcode..."
-                inputmode="text"
+                placeholder="DDMMYYYY"
+                inputmode="numeric"
                 required
               />
-              <button type="button" id="togglePasscodeBtn" class="eye-btn" aria-label="Lihat passcode">👁️</button>
+              <button type="button" id="togglePasscodeBtn" class="eye-btn" aria-label="Lihat passcode">Lihat</button>
             </div>
             <small class="field-hint" id="passcodeHint"></small>
           </div>
 
           <div class="field-group">
-            <label for="verifyAnswerInput" class="field-label">2. Pertanyaan Verifikasi Lucu</label>
+            <label for="verifyAnswerInput" class="field-label">02. Pertanyaan Verifikasi</label>
             <div class="verify-question-box" id="verifyQuestionText"></div>
             <input
               type="text"
               id="verifyAnswerInput"
               class="vault-input"
-              placeholder="Ketik jawaban kamu di sini..."
+              placeholder="Ketik 1 kata jawaban..."
               required
             />
             <small class="field-hint" id="verifyHint"></small>
@@ -116,50 +94,49 @@
           <div class="vault-error" id="vaultError" role="alert" aria-live="polite"></div>
 
           <button type="submit" id="unlockBtn" class="btn-primary btn-unlock">
-            <span>Buka Vault Rahasia</span>
-            <span class="btn-sparkle">✨</span>
+            <span>Buka Halaman Privat</span>
           </button>
         </form>
       </div>
     </section>
 
-    <!-- ==================== 2. KINETIC VIDEO-STORY DASHBOARD ==================== -->
-    <section class="story-screen is-hidden" id="storyScreen" aria-label="Interactive Video-Story Dashboard">
-      <!-- Floating Hearts / Particle Layer -->
+    <!-- ==================== 2. CALM TELEMETRY-ROMANTIC STORY ==================== -->
+    <section class="story-screen is-hidden" id="storyScreen" aria-label="Private Story Dashboard">
+      <!-- Subtle Particle Layer -->
       <div class="particle-layer" id="particleLayer" aria-hidden="true"></div>
 
-      <!-- Top HUD: Progress Bars + Controls -->
+      <!-- Top HUD: Step Indicator + Quiet Controls -->
       <header class="story-hud">
-        <div class="progress-track" id="progressTrack" role="tablist" aria-label="Progres Cerita">
-          <button type="button" class="progress-seg" data-scene="0" aria-label="Scene 1"><span class="progress-fill"></span></button>
-          <button type="button" class="progress-seg" data-scene="1" aria-label="Scene 2"><span class="progress-fill"></span></button>
-          <button type="button" class="progress-seg" data-scene="2" aria-label="Scene 3"><span class="progress-fill"></span></button>
-          <button type="button" class="progress-seg" data-scene="3" aria-label="Scene 4"><span class="progress-fill"></span></button>
-          <button type="button" class="progress-seg" data-scene="4" aria-label="Scene 5"><span class="progress-fill"></span></button>
+        <div class="progress-track" id="progressTrack" role="tablist" aria-label="Navigasi Halaman">
+          <button type="button" class="progress-seg" data-scene="0" aria-label="Bagian 1"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="1" aria-label="Bagian 2"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="2" aria-label="Bagian 3"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="3" aria-label="Bagian 4"><span class="progress-fill"></span></button>
+          <button type="button" class="progress-seg" data-scene="4" aria-label="Bagian 5"><span class="progress-fill"></span></button>
         </div>
 
         <div class="hud-bar">
           <div class="hud-identity">
-            <span class="hud-avatar">🐱</span>
+            <span class="hud-avatar" aria-hidden="true">✦</span>
             <div class="hud-meta">
-              <span class="hud-name" id="hudStoryTitle">Private Story</span>
-              <span class="hud-sub" id="hudStatusText">Playing • <span id="sceneCounter">1/5</span></span>
+              <span class="hud-name" id="hudStoryTitle">Private Log</span>
+              <span class="hud-sub" id="hudStatusText">Mode Tenang • <span id="sceneCounter">01/05</span></span>
             </div>
           </div>
 
           <div class="hud-controls">
-            <button type="button" id="musicModeBtn" class="hud-btn" aria-label="Pemutar YouTube dan Link Lagu" title="Lagu / YouTube">🎵</button>
-            <button type="button" id="playPauseBtn" class="hud-btn" aria-label="Jeda atau Putar" title="Play / Pause">⏸️</button>
-            <button type="button" id="soundToggleBtn" class="hud-btn" aria-label="Suara On atau Off" title="Sound On / Off">🔊</button>
+            <button type="button" id="musicModeBtn" class="hud-btn" aria-label="Pemutar YouTube dan Link Lagu" title="Lagu / YouTube">♪</button>
+            <button type="button" id="playPauseBtn" class="hud-btn" aria-label="Mode Manual atau Otomatis" title="Manual / Auto">Manual</button>
+            <button type="button" id="soundToggleBtn" class="hud-btn" aria-label="Suara On atau Off" title="Suara On / Off">🔊</button>
             <button type="button" id="relockBtn" class="hud-btn" aria-label="Kunci Kembali" title="Kunci Vault">🔒</button>
           </div>
         </div>
       </header>
 
-      <!-- Collapsible YouTube & Audio Backup Panel (aktif setelah vault terbuka) -->
+      <!-- Collapsible YouTube & Audio Backup Panel -->
       <aside class="yt-music-panel is-hidden" id="ytMusicPanel" aria-label="Pemutar Musik dan YouTube">
         <div class="yt-panel-head">
-          <span class="yt-panel-status" id="audioSourceStatus">🎶 Memutar music.mp3</span>
+          <span class="yt-panel-status" id="audioSourceStatus">AUDIO // Memutar music.mp3</span>
           <button type="button" id="closeYtPanelBtn" class="yt-close-btn" aria-label="Tutup panel lagu">✕</button>
         </div>
         <div class="yt-embed-wrap" id="ytEmbedWrap">
@@ -172,7 +149,7 @@
           ></iframe>
         </div>
         <div class="yt-panel-actions">
-          <button type="button" id="retryLocalAudioBtn" class="yt-action-btn">🔊 Putar music.mp3</button>
+          <button type="button" id="retryLocalAudioBtn" class="yt-action-btn">Putar music.mp3</button>
           <a
             id="ytExternalLink"
             class="yt-action-link"
@@ -183,92 +160,31 @@
         </div>
       </aside>
 
-      <!-- IG-Story Style Side Tap Zones (kept behind interactive UI) -->
-      <div class="tap-zone tap-zone-prev" id="tapPrev" title="Ketuk untuk mundur"></div>
-      <div class="tap-zone tap-zone-next" id="tapNext" title="Ketuk untuk lanjut"></div>
+      <!-- Inert tap zones preserved for DOM compatibility -->
+      <div class="tap-zone tap-zone-prev" id="tapPrev" aria-hidden="true"></div>
+      <div class="tap-zone tap-zone-next" id="tapNext" aria-hidden="true"></div>
 
-      <!-- Persistent Reactive Mascot Stage -->
+      <!-- Quiet Telemetry Status Strip -->
       <div class="mascot-stage" id="mascotStage">
-        <div class="mascot-bubble" id="mascotBubble">Haiii~ 👋</div>
-        <svg class="mochi-svg" id="mochiMascot" data-mood="wave" viewBox="0 0 200 165" aria-hidden="true">
-          <!-- Sparkles around mascot -->
-          <g class="mascot-sparkles">
-            <text x="16" y="44" font-size="16">✦</text>
-            <text x="172" y="38" font-size="15">♡</text>
-            <text x="168" y="128" font-size="14">✧</text>
-          </g>
-          <!-- Tail -->
-          <path class="mascot-tail" d="M148 122 Q178 106 170 84 Q165 76 156 88" fill="none" stroke="#2B2D42" stroke-width="5" stroke-linecap="round" />
-          <!-- Ears -->
-          <path d="M50 56 C40 16, 74 14, 83 43 Z" fill="#FFFDF9" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round" />
-          <path d="M56 50 C50 28, 69 27, 75 43 Z" fill="#FFB5A7" />
-          <path d="M150 56 C160 16, 126 14, 117 43 Z" fill="#FFFDF9" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round" />
-          <path d="M144 50 C150 28, 131 27, 125 43 Z" fill="#FFB5A7" />
-          <!-- Chubby Body/Head -->
-          <ellipse cx="100" cy="95" rx="58" ry="50" fill="#FFFDF9" stroke="#2B2D42" stroke-width="4" />
-          <!-- Soft Belly -->
-          <ellipse cx="100" cy="118" rx="34" ry="22" fill="#FFF1EC" />
-          <!-- Rosy Cheeks + Extra Blush Lines -->
-          <g class="mascot-cheeks">
-            <ellipse cx="62" cy="96" rx="11" ry="6.5" fill="#FFB5A7" />
-            <ellipse cx="138" cy="96" rx="11" ry="6.5" fill="#FFB5A7" />
-            <g class="blush-lines" stroke="#F28482" stroke-width="2" stroke-linecap="round">
-              <line x1="56" y1="93" x2="53" y2="99" />
-              <line x1="62" y1="93" x2="59" y2="99" />
-              <line x1="138" y1="93" x2="135" y2="99" />
-              <line x1="144" y1="93" x2="141" y2="99" />
-            </g>
-          </g>
-
-          <!-- Eyes: Normal -->
-          <g class="eyes-variant eyes-normal eye-blink">
-            <circle cx="76" cy="82" r="5.8" fill="#2B2D42" />
-            <circle cx="74" cy="80" r="2.1" fill="#FFFDF9" />
-            <circle cx="124" cy="82" r="5.8" fill="#2B2D42" />
-            <circle cx="122" cy="80" r="2.1" fill="#FFFDF9" />
-          </g>
-          <!-- Eyes: Happy Arcs (^ ^) -->
-          <g class="eyes-variant eyes-happy">
-            <path d="M67 84 Q76 73 85 84" fill="none" stroke="#2B2D42" stroke-width="4" stroke-linecap="round" />
-            <path d="M115 84 Q124 73 133 84" fill="none" stroke="#2B2D42" stroke-width="4" stroke-linecap="round" />
-          </g>
-          <!-- Eyes: Hearts -->
-          <g class="eyes-variant eyes-hearts" fill="#F28482">
-            <path d="M76 88 C70 83, 66 77, 71 73 C74 71, 76 74, 76 76 C76 74, 78 71, 81 73 C86 77, 82 83, 76 88 Z" />
-            <path d="M124 88 C118 83, 114 77, 119 73 C122 71, 124 74, 124 76 C124 74, 126 71, 129 73 C134 77, 130 83, 124 88 Z" />
-          </g>
-          <!-- Eyes: Shy (> <) -->
-          <g class="eyes-variant eyes-shy">
-            <path d="M69 77 L81 82 L69 87" fill="none" stroke="#2B2D42" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M131 77 L119 82 L131 87" fill="none" stroke="#2B2D42" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-          </g>
-
-          <!-- Mouth -->
-          <path class="mouth-normal" d="M90 93 Q95 99 100 93 Q105 99 110 93" fill="none" stroke="#2B2D42" stroke-width="3.2" stroke-linecap="round" />
-          <path class="mouth-open" d="M91 92 Q100 105 109 92 Z" fill="#FFB5A7" stroke="#2B2D42" stroke-width="3" stroke-linejoin="round" />
-
-          <!-- Paws -->
-          <g class="paw-left">
-            <ellipse cx="47" cy="112" rx="12" ry="9" fill="#FFFDF9" stroke="#2B2D42" stroke-width="3.6" transform="rotate(-22 47 112)" />
-          </g>
-          <g class="paw-right">
-            <ellipse cx="153" cy="112" rx="12" ry="9" fill="#FFFDF9" stroke="#2B2D42" stroke-width="3.6" transform="rotate(22 153 112)" />
-          </g>
+        <svg class="mochi-svg status-emblem" id="mochiMascot" data-mood="calm" viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(226, 165, 150, 0.3)" stroke-width="1.2" />
+          <circle class="emblem-pulse" cx="18" cy="18" r="4" fill="#E2A596" />
         </svg>
+        <div class="mascot-bubble" id="mascotBubble">Baca dengan tenang, tanpa terburu-buru.</div>
       </div>
 
       <!-- 5 Scenes Viewport -->
       <div class="scenes-viewport" id="scenesViewport">
 
-        <!-- SCENE 1: Intro & Live Uptime Counter -->
+        <!-- SCENE 1: Time Telemetry & Intro -->
         <article class="scene is-active" id="scene1" data-scene-index="0">
-          <div class="scene-badge kinetic-pop">✨ CHAPTER 01 • LIVE COUNTER</div>
+          <div class="scene-badge">01 // TIME TELEMETRY</div>
           <h2 class="kinetic-title" id="scene1Greeting">
-            Hai Kamu, akhirnya kebuka juga...
+            Halo Asti Dewi Amanda...
           </h2>
 
-          <div class="uptime-card kinetic-up">
-            <div class="uptime-label" id="uptimeLabel">⏱️ Waktu berlalu sejak pertama kali ketemu Asti Dewi Amanda (28 November 2026)</div>
+          <div class="uptime-card">
+            <div class="uptime-label" id="uptimeLabel">Durasi sejak pertemuan pertama (28 November 2026)</div>
             <div class="uptime-grid">
               <div class="uptime-box">
                 <span class="uptime-num" id="uptimeDays">00</span>
@@ -282,67 +198,67 @@
                 <span class="uptime-num" id="uptimeMinutes">00</span>
                 <span class="uptime-unit">Menit</span>
               </div>
-              <div class="uptime-box pulse-sec">
+              <div class="uptime-box">
                 <span class="uptime-num" id="uptimeSeconds">00</span>
                 <span class="uptime-unit">Detik</span>
               </div>
             </div>
             <p class="uptime-caption">
-              "Setiap detik sejak hari pertama yang penuh cerita."
+              "Dari belajar bawa traktor sampai malam di bioskop yang masih teringat jelas."
             </p>
           </div>
 
-          <div class="note-pill kinetic-up-delay" id="introNoteCard"></div>
+          <div class="note-pill" id="introNoteCard"></div>
         </article>
 
-        <!-- SCENE 2: Kinetic Typography & Poppable Bubbles -->
+        <!-- SCENE 2: 5 Field Notes / Compliments -->
         <article class="scene" id="scene2" data-scene-index="1">
-          <div class="scene-badge kinetic-pop">🫧 CHAPTER 02 • HAL-HAL KECIL</div>
+          <div class="scene-badge">02 // FIELD NOTES</div>
 
           <div class="kinetic-lyrics">
-            <p class="lyric-line lyric-1">Jujur ya...</p>
+            <p class="lyric-line lyric-1">Catatan Kecil</p>
             <p class="lyric-line lyric-2">
-              Banyak hal kecil dari kamu yang sering bikin aku <span class="underline-peach">senyum sendiri.</span>
+              Lima hal tentang kamu yang diam-diam bikin aku <span class="underline-peach">ingin bersikap lebih tulus.</span>
             </p>
           </div>
 
           <div class="bubbles-header">
-            <span>Tap gelembungnya untuk pecahin!</span>
+            <span>Pilih nomor catatan untuk membaca</span>
             <span class="bubble-progress" id="bubbleProgress">0 / 5</span>
           </div>
 
           <div class="bubbles-arena" id="bubblesArena"></div>
 
           <div class="compliment-reveal" id="complimentReveal">
-            <span class="compliment-tag">💬 Pujian Tersembunyi</span>
-            <p class="compliment-text" id="complimentText">Pilih salah satu gelembung di atas ya~</p>
+            <span class="compliment-tag">NOTE LOG</span>
+            <p class="compliment-text" id="complimentText">Pilih salah satu catatan di atas.</p>
           </div>
         </article>
 
-        <!-- SCENE 3: Mini Dashboard Status Hati & Mood Meter -->
+        <!-- SCENE 3: Signal Telemetry -->
         <article class="scene" id="scene3" data-scene-index="2">
-          <div class="scene-badge kinetic-pop">💓 CHAPTER 03 • HEART DASHBOARD</div>
-          <h2 class="scene-heading kinetic-up">Status Hati &amp; Mood Meter</h2>
+          <div class="scene-badge">03 // SIGNAL TELEMETRY</div>
+          <h2 class="scene-heading">Indikator Perhatian &amp; Ketenangan</h2>
 
           <div class="meter-stack">
-            <div class="meter-card kinetic-up">
+            <div class="meter-card">
               <div class="meter-top">
-                <span class="meter-label">💗 Tingkat Kangen</span>
-                <span class="meter-badge badge-overload">99.9% (Overload)</span>
+                <span class="meter-label">Kesungguhan Perhatian</span>
+                <span class="meter-badge badge-overload">99.9% • Konsisten</span>
               </div>
               <div class="meter-bar">
                 <div class="meter-fill meter-fill-kangen" id="meterKangen"></div>
               </div>
             </div>
 
-            <div class="meter-card kinetic-up-delay">
+            <div class="meter-card">
               <div class="meter-top">
-                <span class="meter-label">🫠 Kewarasan Tiap Chat Masuk</span>
-                <span class="meter-badge badge-salting">Menurun Drastis (Salting)</span>
+                <span class="meter-label">Ritme Tenang Saat Mengingatmu</span>
+                <span class="meter-badge badge-salting">Hangat &amp; Stabil</span>
               </div>
               <div class="ecg-wrap" aria-hidden="true">
                 <svg class="ecg-svg" viewBox="0 0 260 44" preserveAspectRatio="none">
-                  <path class="ecg-path" d="M0 24 L35 24 L46 24 L54 8 L63 38 L72 14 L80 28 L90 24 L130 24 L140 24 L148 5 L157 40 L166 11 L176 29 L186 24 L260 24" fill="none" stroke="#F28482" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path class="ecg-path" d="M0 24 L42 24 L54 24 L61 14 L69 32 L77 18 L85 26 L94 24 L138 24 L148 24 L155 12 L163 34 L171 16 L179 27 L188 24 L260 24" fill="none" stroke="#E2A596" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </div>
               <div class="meter-bar">
@@ -353,35 +269,33 @@
 
           <div class="kangen-action-wrap">
             <button type="button" id="sendKangenBtn" class="btn-primary btn-kangen">
-              <span>Kirim Sinyal Kangen</span>
-              <span>💌</span>
+              <span>Kirim Sinyal Tenang</span>
             </button>
             <div class="kangen-counter" id="kangenCounter">Sinyal terkirim: 0x</div>
           </div>
         </article>
 
-        <!-- SCENE 4: Klaim Voucher Manja -->
+        <!-- SCENE 4: 3 Private Passes / Vouchers -->
         <article class="scene" id="scene4" data-scene-index="3">
-          <div class="scene-badge kinetic-pop">🎟️ CHAPTER 04 • VOUCHER MANJA</div>
-          <h2 class="scene-heading kinetic-up">Pilih 1 Voucher Spesialmu!</h2>
+          <div class="scene-badge">04 // PRIVATE PASSES</div>
+          <h2 class="scene-heading">Pilih Voucher Spesialmu</h2>
 
           <div class="vouchers-list" id="vouchersList"></div>
 
           <div class="voucher-claim-box is-hidden" id="voucherClaimBox">
             <p class="voucher-claim-preview" id="voucherPreviewText"></p>
             <a href="#" target="_blank" rel="noopener noreferrer" id="voucherWaBtn" class="btn-wa">
-              <span>Klaim via WhatsApp</span>
-              <span>💬</span>
+              <span>Klaim ke WhatsApp Ismail</span>
             </a>
           </div>
         </article>
 
-        <!-- SCENE 5: Finale & Runaway Button -->
+        <!-- SCENE 5: Secret Letter & Calm Finale -->
         <article class="scene" id="scene5" data-scene-index="4">
-          <div class="scene-badge kinetic-pop">💌 FINALE • PERTANYAAN RAHASIA</div>
+          <div class="scene-badge">05 // PRIVATE LETTER</div>
 
           <div class="secret-letter-card" id="secretLetterCard">
-            <div class="letter-header">📜 Surat Kecil Untukmu</div>
+            <div class="letter-header">SURAT UNTUK ASTI DEWI AMANDA</div>
             <p class="letter-body" id="secretLetterText"></p>
           </div>
 
@@ -389,29 +303,28 @@
 
           <div class="finale-arena" id="finaleArena">
             <button type="button" id="btnYes" class="btn-yes">
-              Mau Banget! ❤️
+              Atur Waktu Bertemu
             </button>
             <button type="button" id="btnNo" class="btn-no">
-              Gak Dulu 🙈
+              Kabari Nanti
             </button>
           </div>
 
           <div class="finale-celebrated is-hidden" id="finaleCelebrated">
-            <div class="celebrate-banner">🎉 YEAY! RESMI SALTING BRUTAL! 🥰</div>
+            <div class="celebrate-banner" id="finaleBannerText">Terima kasih sudah membaca sampai akhir.</div>
             <a href="#" target="_blank" rel="noopener noreferrer" id="finaleWaBtn" class="btn-wa btn-wa-finale">
-              <span id="finaleWaLabel">Kirim Jawaban ke WhatsApp</span>
-              <span>💌</span>
+              <span id="finaleWaLabel">Kirim Jawaban ke WhatsApp Ismail</span>
             </a>
           </div>
         </article>
 
       </div>
 
-      <!-- Subtle Bottom Story Controls -->
+      <!-- Calm Bottom Navigation -->
       <footer class="story-footer">
         <button type="button" id="footerPrevBtn" class="footer-nav-btn">‹ Sebelumnya</button>
-        <span class="footer-hint" id="footerHint">Ketuk tepi atau tahan untuk jeda</span>
-        <button type="button" id="footerNextBtn" class="footer-nav-btn">Lanjut ›</button>
+        <span class="footer-hint" id="footerHint">Navigasi santai • 01 / 05</span>
+        <button type="button" id="footerNextBtn" class="footer-nav-btn">Berikutnya ›</button>
       </footer>
     </section>
 
