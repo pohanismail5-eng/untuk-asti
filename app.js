@@ -33,9 +33,14 @@ const SoundEngine = (() => {
   let usingMp3 = false;
   let localAudioFailed = false;
   let noteStep = 0;
+  let stateChangeCb = null;
 
   const bgMusicEl = document.getElementById("bgMusic");
   const audioStatusEl = document.getElementById("audioSourceStatus");
+
+  function notifyChange() {
+    if (typeof stateChangeCb === "function") stateChangeCb();
+  }
 
   if (bgMusicEl) {
     bgMusicEl.volume = 0.28;
@@ -50,9 +55,19 @@ const SoundEngine = (() => {
       if (enabled && !pausedByUser) {
         startMusicBoxFallback();
       }
+      notifyChange();
     });
     bgMusicEl.addEventListener("canplay", () => {
       localAudioFailed = false;
+    });
+    bgMusicEl.addEventListener("play", () => {
+      usingMp3 = true;
+      stopMusicBoxFallback();
+      updateAudioStatus("AUDIO // Memutar music.mp3");
+      notifyChange();
+    });
+    bgMusicEl.addEventListener("pause", () => {
+      notifyChange();
     });
   }
 
@@ -108,6 +123,7 @@ const SoundEngine = (() => {
       playTone(hz, 0.72, "sine", 0.018);
       noteStep += 1;
     }, 700);
+    notifyChange();
   }
 
   function stopMusicBoxFallback() {
@@ -118,26 +134,32 @@ const SoundEngine = (() => {
   }
 
   async function startMusic() {
-    if (!enabled || pausedByUser) return;
+    if (!enabled || pausedByUser) return false;
     if (bgMusicEl && !localAudioFailed && bgMusicEl.error === null) {
       try {
         await bgMusicEl.play();
         usingMp3 = true;
         stopMusicBoxFallback();
         updateAudioStatus("AUDIO // Memutar music.mp3");
-        return;
+        notifyChange();
+        return true;
       } catch {
-        // Browser menahan autoplay sebelum interaksi pertama atau file belum siap
+        // Browser menahan autoplay sebelum interaksi pertama; jangan jatuhkan ke synth jika file lokal masih valid
+        updateAudioStatus("AUDIO // Sentuh layar untuk memutar music.mp3");
+        notifyChange();
+        return false;
       }
     }
     usingMp3 = false;
     updateAudioStatus("AUDIO // Synth lembut aktif (atau buka YouTube)");
     startMusicBoxFallback();
+    return Boolean(synthLoopTimer);
   }
 
   function pauseMusic() {
-    if (bgMusicEl) bgMusicEl.pause();
+    if (bgMusicEl && !bgMusicEl.paused) bgMusicEl.pause();
     stopMusicBoxFallback();
+    notifyChange();
   }
 
   function setPausedByUser(nextPaused) {
@@ -145,28 +167,37 @@ const SoundEngine = (() => {
     if (pausedByUser) {
       pauseMusic();
       updateAudioStatus("AUDIO // Musik dijeda");
-    } else if (enabled) {
-      startMusic();
+      notifyChange();
+      return Promise.resolve(false);
     }
-    return !pausedByUser;
+    if (enabled) {
+      return startMusic();
+    }
+    return Promise.resolve(false);
   }
 
   function setEnabled(nextState) {
     enabled = nextState;
     if (enabled) {
       pausedByUser = false;
-      startMusic();
-    } else {
-      pauseMusic();
-      updateAudioStatus("AUDIO // Suara dimatikan");
+      return startMusic();
     }
-    return enabled;
+    pauseMusic();
+    updateAudioStatus("AUDIO // Suara dimatikan");
+    notifyChange();
+    return Promise.resolve(false);
   }
 
   return {
     isEnabled: () => enabled,
     isPaused: () => pausedByUser,
-    isPlaying: () => enabled && !pausedByUser && ((usingMp3 && bgMusicEl && !bgMusicEl.paused) || Boolean(synthLoopTimer)),
+    isPlaying: () =>
+      enabled &&
+      !pausedByUser &&
+      ((Boolean(bgMusicEl) && !bgMusicEl.paused) || Boolean(synthLoopTimer)),
+    onStateChange: (cb) => {
+      stateChangeCb = cb;
+    },
     setEnabled,
     setPausedByUser,
     startMusic,
@@ -325,23 +356,51 @@ function closeYtMusicPanel(unloadIframe = false) {
 
 function updateAudioButtons() {
   const enabled = SoundEngine.isEnabled();
-  const paused = SoundEngine.isPaused();
+  const playing = SoundEngine.isPlaying();
   if (el.soundToggleBtn) {
     el.soundToggleBtn.textContent = enabled ? "Suara: On" : "Suara: Off";
     el.soundToggleBtn.classList.toggle("is-active", enabled);
   }
   if (el.playPauseBtn) {
-    el.playPauseBtn.textContent = !enabled || paused || !state.audioActivated ? "Putar" : "Jeda";
-    el.playPauseBtn.classList.toggle("is-active", enabled && !paused && state.audioActivated);
+    el.playPauseBtn.textContent = playing ? "Jeda" : "Putar";
+    el.playPauseBtn.classList.toggle("is-active", playing);
   }
 }
 
-function activateAudioOnce() {
-  if (!state.audioActivated) {
-    state.audioActivated = true;
-    SoundEngine.setPausedByUser(false);
-    SoundEngine.startMusic().finally(updateAudioButtons);
+SoundEngine.onStateChange(updateAudioButtons);
+
+let firstInteractionCleanup = null;
+
+function removeFirstInteractionListeners() {
+  if (firstInteractionCleanup) {
+    firstInteractionCleanup();
+    firstInteractionCleanup = null;
   }
+}
+
+function attachFirstInteractionAudioUnlock() {
+  if (firstInteractionCleanup || SoundEngine.isPlaying()) return;
+
+  const onFirstInteraction = (e) => {
+    const target = e.target instanceof Element ? e.target : null;
+    if (target && target.closest("#soundToggleBtn, #musicModeBtn, #playPauseBtn")) {
+      removeFirstInteractionListeners();
+      return;
+    }
+    removeFirstInteractionListeners();
+    if (!SoundEngine.isEnabled() || SoundEngine.isPaused()) return;
+    if (el.ytMusicPanel && !el.ytMusicPanel.classList.contains("is-hidden")) return;
+
+    state.audioActivated = true;
+    SoundEngine.setPausedByUser(false).finally(updateAudioButtons);
+  };
+
+  const events = ["pointerdown", "click", "keydown"];
+  events.forEach((evt) => document.addEventListener(evt, onFirstInteraction, { passive: true }));
+
+  firstInteractionCleanup = () => {
+    events.forEach((evt) => document.removeEventListener(evt, onFirstInteraction));
+  };
 }
 
 /* ==========================================================================
@@ -349,7 +408,6 @@ function activateAudioOnce() {
    ========================================================================== */
 if (el.startStoryBtn) {
   el.startStoryBtn.addEventListener("click", () => {
-    activateAudioOnce();
     goToScene(1);
   });
 }
@@ -362,7 +420,6 @@ if (el.replayBtn) {
 
 el.progressSegs.forEach((seg, idx) => {
   seg.addEventListener("click", () => {
-    activateAudioOnce();
     goToScene(idx);
   });
 });
@@ -373,13 +430,13 @@ if (el.footerPrevBtn) {
 
 if (el.footerNextBtn) {
   el.footerNextBtn.addEventListener("click", () => {
-    activateAudioOnce();
     goToScene(state.currentScene + 1);
   });
 }
 
 if (el.musicModeBtn) {
   el.musicModeBtn.addEventListener("click", () => {
+    removeFirstInteractionListeners();
     const isHidden = el.ytMusicPanel && el.ytMusicPanel.classList.contains("is-hidden");
     if (isHidden) {
       openYtMusicPanel();
@@ -405,37 +462,37 @@ if (el.closeYtPanelBtn) {
 
 if (el.retryLocalAudioBtn) {
   el.retryLocalAudioBtn.addEventListener("click", () => {
+    removeFirstInteractionListeners();
     closeYtMusicPanel(true);
     state.audioActivated = true;
-    SoundEngine.setEnabled(true);
-    SoundEngine.setPausedByUser(false);
-    SoundEngine.startMusic().finally(updateAudioButtons);
+    SoundEngine.setEnabled(true).finally(updateAudioButtons);
   });
 }
 
 if (el.playPauseBtn) {
   el.playPauseBtn.addEventListener("click", () => {
+    removeFirstInteractionListeners();
     state.audioActivated = true;
     if (!SoundEngine.isEnabled()) {
-      SoundEngine.setEnabled(true);
+      SoundEngine.setEnabled(true).finally(updateAudioButtons);
+    } else if (SoundEngine.isPlaying()) {
+      SoundEngine.setPausedByUser(true).finally(updateAudioButtons);
     } else {
-      SoundEngine.setPausedByUser(!SoundEngine.isPaused());
+      SoundEngine.setPausedByUser(false).finally(updateAudioButtons);
     }
-    updateAudioButtons();
   });
 }
 
 if (el.soundToggleBtn) {
   el.soundToggleBtn.addEventListener("click", () => {
+    removeFirstInteractionListeners();
     state.audioActivated = true;
-    SoundEngine.setEnabled(!SoundEngine.isEnabled());
-    updateAudioButtons();
+    SoundEngine.setEnabled(!SoundEngine.isEnabled()).finally(updateAudioButtons);
   });
 }
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") {
-    activateAudioOnce();
     goToScene(state.currentScene + 1);
   } else if (e.key === "ArrowLeft") {
     goToScene(state.currentScene - 1);
@@ -445,13 +502,22 @@ document.addEventListener("keydown", (e) => {
 /* ==========================================================================
    BOOT
    ========================================================================== */
-hydrateContent();
-goToScene(0);
-updateAudioButtons();
-// Coba putar music.mp3 jika diizinkan browser; bila tertahan, menyala otomatis saat tombol Mulai/Berikutnya diklik
-SoundEngine.startMusic().then(() => {
-  if (SoundEngine.isPlaying()) {
+async function bootApp() {
+  hydrateContent();
+  goToScene(0);
+  updateAudioButtons();
+
+  const started = await SoundEngine.startMusic();
+  if (started || SoundEngine.isPlaying()) {
     state.audioActivated = true;
     updateAudioButtons();
+  } else {
+    attachFirstInteractionAudioUnlock();
   }
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootApp, { once: true });
+} else {
+  bootApp();
+}
